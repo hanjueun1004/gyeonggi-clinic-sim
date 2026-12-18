@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ALL_500_DESIGNS,
   CRISES,
@@ -23,7 +23,21 @@ import {
 import { GyeonggiMap, type RankedSite } from "./components/GyeonggiMap";
 import { ClinicFloorplan } from "./components/ClinicFloorplan";
 import { V3Panel } from "./components/V3Panel";
-import { DEFAULT_FIELD, V3_SITES, ahpScore, v3Adjust, type FieldChecklist } from "./v3";
+import { DEFAULT_FIELD, V3_SITES, ahpScore, v3Adjust, fieldAccessMult, type FieldChecklist } from "./v3";
+import { BuildingPanel, type BuildingEval } from "./components/BuildingPanel";
+import { BUILDINGS, HUBS, applyLocToSite, computeLoc, defaultBuilding, havM, v4Adjust, type LocChoice, type LocMetrics } from "./v4";
+import v4raw from "./v4data.json";
+
+const V4_CATS = (v4raw as unknown as { cats: string[] }).cats;
+const V4_POINTS: { lat: number; lng: number; cat: string }[] = (() => {
+  const rows = (v4raw as unknown as { points: number[][] }).points;
+  let a = 0, b = 0;
+  return rows.map((r) => { a += r[0]; b += r[1]; return { lat: a / 1e5, lng: b / 1e5, cat: V4_CATS[r[2]] }; });
+})();
+const choiceOfBuilding = (siteId: string, id?: string): LocChoice => {
+  const b = id ? BUILDINGS[siteId].find((x) => x.id === id) ?? defaultBuilding(siteId) : defaultBuilding(siteId);
+  return { kind: "building", buildingId: b.id, lat: b.lat, lng: b.lng };
+};
 
 type TabKey = "sites" | "index" | "sim" | "flow" | "stress";
 
@@ -61,10 +75,42 @@ export default function App() {
   const [fieldBySite, setFieldBySite] = useState<Record<string, FieldChecklist>>({});
   const field = fieldBySite[baseSite.id] ?? DEFAULT_FIELD;
   const setField = (f: FieldChecklist) => setFieldBySite((p) => ({ ...p, [baseSite.id]: f }));
-  const adj = (id: string) => v3Adjust(id, fieldBySite[id] ?? DEFAULT_FIELD);
+  const [locBySite, setLocBySite] = useState<Record<string, LocChoice>>({});
+  const [pinElev, setPinElev] = useState<Record<string, number>>({});
+  const [pinNote, setPinNote] = useState<string | null>(null);
+  const [distTouched, setDistTouched] = useState(false);
+  const locOf = (id: string): LocChoice => locBySite[id] ?? choiceOfBuilding(id);
+  const pinKey = (c: LocChoice) => c.lat.toFixed(5) + "," + c.lng.toFixed(5);
+  const metricsOf = (id: string): LocMetrics => {
+    const c = locOf(id);
+    return computeLoc(id, c, c.kind === "pin" ? pinElev[pinKey(c)] ?? null : null);
+  };
+  // 지도 핀의 표고는 Open-Meteo에서 조회 (건물 표고는 사전 계산값 사용)
+  const activeChoice = locOf(baseSite.id);
+  const activePinKey = activeChoice.kind === "pin" ? pinKey(activeChoice) : null;
+  useEffect(() => {
+    if (!activePinKey || pinElev[activePinKey] !== undefined) return;
+    const [la, ln] = activePinKey.split(",");
+    let cancelled = false;
+    fetch(`https://api.open-meteo.com/v1/elevation?latitude=${la}&longitude=${ln}`)
+      .then((r) => r.json())
+      .then((j) => {
+        if (!cancelled && Array.isArray(j?.elevation)) setPinElev((p) => ({ ...p, [activePinKey]: Number(j.elevation[0]) }));
+      })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [activePinKey, pinElev]);
+
+  const adj = (id: string) => {
+    const f = fieldBySite[id] ?? DEFAULT_FIELD;
+    return realisticMode ? v4Adjust(id, metricsOf(id), f, fieldAccessMult(f)) : v3Adjust(id, f);
+  };
+  const locSite = (s: SiteData): SiteData => (realisticMode ? applyLocToSite(s, metricsOf(s.id)) : s);
 
   const selectSite = useCallback((id: string) => {
     setSelectedSiteId(id);
+    setDistTouched(false);
+    setPinNote(null);
     const s = SITES.find((x) => x.id === id);
     if (s) {
       setOverrides({
@@ -85,14 +131,21 @@ export default function App() {
     if (first) selectSite(first.id);
   }, [selectSite]);
 
-  const activeSite: SiteData = useMemo(
-    () => ({ ...baseSite, ...overrides }),
-    [baseSite, overrides]
+  const activeMetrics = useMemo(
+    () => metricsOf(baseSite.id),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [baseSite.id, locBySite, pinElev, realisticMode]
   );
+  const activeSite: SiteData = useMemo(() => {
+    const loc = realisticMode ? applyLocToSite(baseSite, activeMetrics) : baseSite;
+    return { ...loc, ...overrides, stationDistM: distTouched ? overrides.stationDistM : loc.stationDistM };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baseSite, overrides, activeMetrics, realisticMode, distTouched]);
 
   // 6개 후보지 순위 계산
   const rankedSites: RankedSite[] = useMemo(() => {
-    return regionSites.map((s) => {
+    return regionSites.map((s0) => {
+      const s = locSite(s0);
       const base = simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode, undefined, false, adj(s.id));
       let survived = 0;
       for (const c of CRISES) {
@@ -113,12 +166,13 @@ export default function App() {
         tier,
       };
     }).sort((a, b) => (b.survived !== a.survived ? b.survived - a.survived : b.finalCash - a.finalCash));
-  }, [regionSites, realisticMode, fieldBySite]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [regionSites, realisticMode, fieldBySite, locBySite, pinElev]);
 
   // 현재 사이트 시뮬레이션
   const currentSim = useMemo(
     () => simulate36m(activeSite, design, flowCfg, realisticMode, undefined, true, adj(activeSite.id)),
-    [activeSite, design, flowCfg, realisticMode, fieldBySite]
+    [activeSite, design, flowCfg, realisticMode, fieldBySite, locBySite, pinElev]
   );
 
   const currentCrises = useMemo(() => {
@@ -132,7 +186,7 @@ export default function App() {
         series: r.series,
       };
     });
-  }, [activeSite, design, flowCfg, realisticMode, selectedCrisisId, fieldBySite]);
+  }, [activeSite, design, flowCfg, realisticMode, selectedCrisisId, fieldBySite, locBySite, pinElev]);
 
   const survivedCount = useMemo(
     () => currentCrises.filter((x) => x.survived).length,
@@ -151,7 +205,7 @@ export default function App() {
     });
     list.sort((a, b) => (b.survived !== a.survived ? b.survived - a.survived : b.finalCash - a.finalCash));
     return list.slice(0, 5);
-  }, [activeSite, flowCfg, realisticMode, fieldBySite]);
+  }, [activeSite, flowCfg, realisticMode, fieldBySite, locBySite, pinElev]);
 
   // ±30% 민감도
   const sensitivity = useMemo(() => {
@@ -186,6 +240,77 @@ export default function App() {
     }));
   }, [activeSite, design, flowCfg, realisticMode, currentSim.finalCash]);
 
+  const buildingEvals: BuildingEval[] = useMemo(() => {
+    const f = fieldBySite[baseSite.id] ?? DEFAULT_FIELD;
+    return BUILDINGS[baseSite.id].map((b) => {
+      const c: LocChoice = { kind: "building", buildingId: b.id, lat: b.lat, lng: b.lng };
+      const m = computeLoc(baseSite.id, c);
+      const s = applyLocToSite(baseSite, m);
+      const a = realisticMode ? v4Adjust(baseSite.id, m, f, fieldAccessMult(f)) : v3Adjust(baseSite.id, f);
+      const r = simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode, undefined, false, a);
+      let surv = 0;
+      for (const cr of CRISES) if (simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode, cr, false, a).finalCash > 0) surv++;
+      return { b, cash: r.finalCash, survived: surv };
+    });
+  }, [baseSite, fieldBySite, realisticMode]);
+
+  const chooseBuilding = useCallback((id: string) => {
+    setLocBySite((p) => ({ ...p, [baseSite.id]: choiceOfBuilding(baseSite.id, id) }));
+    setDistTouched(false);
+    setPinNote(null);
+  }, [baseSite.id]);
+  const pickPin = useCallback((lat: number, lng: number) => {
+    const hub = HUBS[baseSite.id];
+    if (havM(hub.lat, hub.lng, lat, lng) > 1500) {
+      setPinNote("기준점에서 1.5km 안쪽을 눌러 주세요. 그 밖은 경쟁 기관 데이터가 부족합니다.");
+      return;
+    }
+    setPinNote(null);
+    setLocBySite((p) => ({ ...p, [baseSite.id]: { kind: "pin", lat, lng } }));
+    setDistTouched(false);
+  }, [baseSite.id]);
+  const resetLoc = useCallback(() => {
+    setLocBySite((p) => ({ ...p, [baseSite.id]: choiceOfBuilding(baseSite.id) }));
+    setDistTouched(false);
+  }, [baseSite.id]);
+  const mapCompetitors = useMemo(() => {
+    const hub = HUBS[baseSite.id];
+    return V4_POINTS.filter((p) => havM(hub.lat, hub.lng, p.lat, p.lng) <= 1600);
+  }, [baseSite.id]);
+  const accessIndex = useMemo(() => {
+    const s = activeSite;
+    const bus = Math.min(1, 0.7 + 0.1 * s.busStops300m);
+    const fl = ({ 1: 1.0, 2: 0.82, 3: 0.72, 4: 0.65 } as Record<number, number>)[Math.min(4, Math.max(1, s.floor))] ?? 0.65;
+    const blk = ({ corner: 1.12, middle: 1.0, alley: 0.78 } as Record<string, number>)[s.block] ?? 1.0;
+    const am = realisticMode ? adj(s.id).accessMult : 1;
+    const sc = realisticMode ? (s.avgSlopePct < 2 ? 1 : s.avgSlopePct < 4.5 ? 0.93 : 0.82) : 1;
+    return (0.45 + 0.55 * Math.exp(-s.stationDistM / 600)) * bus * fl * blk * (1 + Math.min(0.15, s.frontageM * 0.012)) * (1 + Math.min(0.08, s.parking * 0.01)) * am * sc;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeSite, fieldBySite, locBySite, pinElev, realisticMode]);
+
+  const buildingPanel = (
+    <BuildingPanel
+      siteId={baseSite.id}
+      siteName={baseSite.name}
+      station={baseSite.station}
+      hub={HUBS[baseSite.id]}
+      choice={locOf(baseSite.id)}
+      metrics={activeMetrics}
+      evals={buildingEvals}
+      competitors={mapCompetitors}
+      pinNote={pinNote}
+      cash={currentSim.finalCash}
+      survived={survivedCount}
+      bepMonth={currentSim.bepMonth}
+      ahp={ahpScore({ ...activeSite, stationDistM: activeMetrics.walkToHubM }, field, currentSim.rentRatio, activeMetrics.gapIndex).total}
+      aAccess={accessIndex}
+      cComp={{ pain: 1 / (1 + activeMetrics.painPress), skin: 1 / (1 + activeMetrics.skinPress) }}
+      onChooseBuilding={chooseBuilding}
+      onReset={resetLoc}
+      onPickPin={pickPin}
+    />
+  );
+
   const animCash = useSpringNumber(currentSim.finalCash, 0.34);
   const animSurv = useSpringNumber(survivedCount, 0.28);
   const animMargin = useSpringNumber(currentSim.marginRatio * 100, 0.3);
@@ -216,7 +341,7 @@ export default function App() {
                 {region === "gyeonggi" ? "경기권" : "원주권"} 한의원 개원 시뮬레이터
               </h1>
               <div style={{ fontSize: "0.78rem", color: "#6E6E73" }}>
-                v3 · 일반의·병원급 교차경쟁 · 2SFCA 공급공백 · 주민특성 · AHP
+                v4 · 실제 건물 위치 · 교차경쟁 · 2SFCA 공급공백 · 주민특성 · AHP
               </div>
             </div>
             <button
@@ -278,6 +403,8 @@ export default function App() {
               selectedId={selectedSiteId}
               onSelect={(id) => selectSite(id)}
             />
+
+            {buildingPanel}
 
             <div className="site-grid">
               {rankedSites.map((item, idx) => {
@@ -550,7 +677,7 @@ export default function App() {
                   max={900}
                   step={10}
                   display={`${overrides.stationDistM}m`}
-                  onChange={(v) => setOverrides((p) => ({ ...p, stationDistM: v }))}
+                  onChange={(v) => { setDistTouched(true); setOverrides((p) => ({ ...p, stationDistM: v })); }}
                 />
                 <AppleSlider
                   label="월 임대료"

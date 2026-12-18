@@ -116,9 +116,9 @@ const norm = (v: number, lo: number, hi: number) => clamp((v - lo) / (hi - lo), 
 function slopeCoef(p: number) { return p < 2 ? 1 : p < 4.5 ? 0.93 : 0.82; }
 
 export interface AhpResult { total: number; market: number; access: number; physical: number; cost: number }
-export function ahpScore(site: SiteData, field: FieldChecklist, rentRatio: number): AhpResult {
+export function ahpScore(site: SiteData, field: FieldChecklist, rentRatio: number, gapOverride?: number): AhpResult {
   const v = V3_SITES[site.id];
-  const market = 0.5 * norm(v.sfca.gapIndex, 0.7, 2.3) + 0.3 * norm(v.demo.spendingIndex, 0, 100) + 0.2 * norm(v.demo.growthIndex, 0, 100);
+  const market = 0.5 * norm(gapOverride ?? v.sfca.gapIndex, 0.7, 2.3) + 0.3 * norm(v.demo.spendingIndex, 0, 100) + 0.2 * norm(v.demo.growthIndex, 0, 100);
   const flow = (field.flowCharacter + field.flowTime + field.flowDirection + field.flowPersistence) / 20;
   const access = 0.4 * Math.exp(-site.stationDistM / 600) + 0.3 * slopeCoef(site.avgSlopePct) + 0.3 * flow;
   const physical =
