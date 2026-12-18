@@ -22,8 +22,10 @@ import {
 } from "./components/AppleControls";
 import { GyeonggiMap, type RankedSite } from "./components/GyeonggiMap";
 import { ClinicFloorplan } from "./components/ClinicFloorplan";
+import { V3Panel } from "./components/V3Panel";
+import { DEFAULT_FIELD, V3_SITES, ahpScore, v3Adjust, type FieldChecklist } from "./v3";
 
-type TabKey = "sites" | "sim" | "flow" | "stress";
+type TabKey = "sites" | "index" | "sim" | "flow" | "stress";
 
 function statusColor(tier: "safe" | "warn" | "danger") {
   return tier === "safe" ? "#34C759" : tier === "warn" ? "#FF9500" : "#FF3B30";
@@ -56,6 +58,10 @@ export default function App() {
   const [flowCfg] = useState<FlowConfig>(DEFAULT_FLOW);
   const [selectedCrisisId, setSelectedCrisisId] = useState<string>("c02");
   const [openGroup, setOpenGroup] = useState<"loc" | "ops" | "fin">("loc");
+  const [fieldBySite, setFieldBySite] = useState<Record<string, FieldChecklist>>({});
+  const field = fieldBySite[baseSite.id] ?? DEFAULT_FIELD;
+  const setField = (f: FieldChecklist) => setFieldBySite((p) => ({ ...p, [baseSite.id]: f }));
+  const adj = (id: string) => v3Adjust(id, fieldBySite[id] ?? DEFAULT_FIELD);
 
   const selectSite = useCallback((id: string) => {
     setSelectedSiteId(id);
@@ -87,10 +93,10 @@ export default function App() {
   // 6개 후보지 순위 계산
   const rankedSites: RankedSite[] = useMemo(() => {
     return regionSites.map((s) => {
-      const base = simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode);
+      const base = simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode, undefined, false, adj(s.id));
       let survived = 0;
       for (const c of CRISES) {
-        if (simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode, c).finalCash > 0) {
+        if (simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode, c, false, adj(s.id)).finalCash > 0) {
           survived++;
         }
       }
@@ -107,17 +113,17 @@ export default function App() {
         tier,
       };
     }).sort((a, b) => (b.survived !== a.survived ? b.survived - a.survived : b.finalCash - a.finalCash));
-  }, [regionSites, realisticMode]);
+  }, [regionSites, realisticMode, fieldBySite]);
 
   // 현재 사이트 시뮬레이션
   const currentSim = useMemo(
-    () => simulate36m(activeSite, design, flowCfg, realisticMode, undefined, true),
-    [activeSite, design, flowCfg, realisticMode]
+    () => simulate36m(activeSite, design, flowCfg, realisticMode, undefined, true, adj(activeSite.id)),
+    [activeSite, design, flowCfg, realisticMode, fieldBySite]
   );
 
   const currentCrises = useMemo(() => {
     return CRISES.map((c) => {
-      const r = simulate36m(activeSite, design, flowCfg, realisticMode, c, c.id === selectedCrisisId);
+      const r = simulate36m(activeSite, design, flowCfg, realisticMode, c, c.id === selectedCrisisId, adj(activeSite.id));
       return {
         crisis: c,
         finalCash: r.finalCash,
@@ -126,7 +132,7 @@ export default function App() {
         series: r.series,
       };
     });
-  }, [activeSite, design, flowCfg, realisticMode, selectedCrisisId]);
+  }, [activeSite, design, flowCfg, realisticMode, selectedCrisisId, fieldBySite]);
 
   const survivedCount = useMemo(
     () => currentCrises.filter((x) => x.survived).length,
@@ -136,16 +142,16 @@ export default function App() {
   // 500개 대안 Top 5
   const top5Designs = useMemo(() => {
     const list = ALL_500_DESIGNS.map((d) => {
-      const b = simulate36m(activeSite, d, flowCfg, realisticMode);
+      const b = simulate36m(activeSite, d, flowCfg, realisticMode, undefined, false, adj(activeSite.id));
       let surv = 0;
       for (const c of CRISES) {
-        if (simulate36m(activeSite, d, flowCfg, realisticMode, c).finalCash > 0) surv++;
+        if (simulate36m(activeSite, d, flowCfg, realisticMode, c, false, adj(activeSite.id)).finalCash > 0) surv++;
       }
       return { design: d, survived: surv, finalCash: b.finalCash, marginRatio: b.marginRatio };
     });
     list.sort((a, b) => (b.survived !== a.survived ? b.survived - a.survived : b.finalCash - a.finalCash));
     return list.slice(0, 5);
-  }, [activeSite, flowCfg, realisticMode]);
+  }, [activeSite, flowCfg, realisticMode, fieldBySite]);
 
   // ±30% 민감도
   const sensitivity = useMemo(() => {
@@ -153,23 +159,23 @@ export default function App() {
     const rows = [
       {
         label: "반경 1km 인구 (±30%)",
-        low: simulate36m({ ...activeSite, p1km: activeSite.p1km * 0.7 }, design, flowCfg, realisticMode).finalCash,
-        high: simulate36m({ ...activeSite, p1km: activeSite.p1km * 1.3 }, design, flowCfg, realisticMode).finalCash,
+        low: simulate36m({ ...activeSite, p1km: activeSite.p1km * 0.7 }, design, flowCfg, realisticMode, undefined, false, adj(activeSite.id)).finalCash,
+        high: simulate36m({ ...activeSite, p1km: activeSite.p1km * 1.3 }, design, flowCfg, realisticMode, undefined, false, adj(activeSite.id)).finalCash,
       },
       {
         label: "월 임대료 (±30%)",
-        low: simulate36m({ ...activeSite, rent: activeSite.rent * 1.3 }, design, flowCfg, realisticMode).finalCash,
-        high: simulate36m({ ...activeSite, rent: activeSite.rent * 0.7 }, design, flowCfg, realisticMode).finalCash,
+        low: simulate36m({ ...activeSite, rent: activeSite.rent * 1.3 }, design, flowCfg, realisticMode, undefined, false, adj(activeSite.id)).finalCash,
+        high: simulate36m({ ...activeSite, rent: activeSite.rent * 0.7 }, design, flowCfg, realisticMode, undefined, false, adj(activeSite.id)).finalCash,
       },
       {
         label: "300m 경쟁 1곳 추가",
-        low: simulate36m(activeSite, design, flowCfg, realisticMode, CRISES[0]).finalCash,
+        low: simulate36m(activeSite, design, flowCfg, realisticMode, CRISES[0], false, adj(activeSite.id)).finalCash,
         high: baseCash,
       },
       {
         label: "역 도보 거리 (±30%)",
-        low: simulate36m({ ...activeSite, stationDistM: activeSite.stationDistM * 1.3 }, design, flowCfg, realisticMode).finalCash,
-        high: simulate36m({ ...activeSite, stationDistM: activeSite.stationDistM * 0.7 }, design, flowCfg, realisticMode).finalCash,
+        low: simulate36m({ ...activeSite, stationDistM: activeSite.stationDistM * 1.3 }, design, flowCfg, realisticMode, undefined, false, adj(activeSite.id)).finalCash,
+        high: simulate36m({ ...activeSite, stationDistM: activeSite.stationDistM * 0.7 }, design, flowCfg, realisticMode, undefined, false, adj(activeSite.id)).finalCash,
       },
     ];
     const maxSwing = Math.max(1, ...rows.map((r) => Math.abs(r.high - r.low)));
@@ -210,7 +216,7 @@ export default function App() {
                 {region === "gyeonggi" ? "경기권" : "원주권"} 한의원 개원 시뮬레이터
               </h1>
               <div style={{ fontSize: "0.78rem", color: "#6E6E73" }}>
-                실측 개·폐업 · 정형/통증/피부 교차경쟁 · 고도 경사 · 승하차 반영
+                v3 · 일반의·병원급 교차경쟁 · 2SFCA 공급공백 · 주민특성 · AHP
               </div>
             </div>
             <button
@@ -234,7 +240,8 @@ export default function App() {
             </button>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(130px, 190px) 1fr", gap: 8, alignItems: "center" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ maxWidth: 220 }}>
             <AppleSegmented<RegionKey>
               compact
               options={[
@@ -244,12 +251,14 @@ export default function App() {
               value={region}
               onChange={switchRegion}
             />
+            </div>
             <AppleSegmented<TabKey>
             options={[
               { value: "sites", label: "후보지" },
-              { value: "sim", label: "시뮬레이터" },
-              { value: "flow", label: "내부 동선" },
-              { value: "stress", label: "위기·최적안" },
+              { value: "index", label: "지수" },
+              { value: "sim", label: "시뮬" },
+              { value: "flow", label: "동선" },
+              { value: "stress", label: "위기" },
             ]}
             value={tab}
             onChange={setTab}
@@ -313,35 +322,38 @@ export default function App() {
 
                     {/* Clean hairline data rows — NO nested cards */}
                     <div style={{ borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 6, fontSize: "0.84rem" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", color: "#1D1D1F" }}>
-                        <span style={{ color: "#6E6E73" }}>실측 경쟁 (영업중)</span>
+                      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", columnGap: 10, rowGap: 2, color: "#1D1D1F" }}>
+                        <span style={{ color: "#6E6E73", whiteSpace: "nowrap" }}>반경 1km 경쟁 (v3)</span>
                         <span className="apple-num" style={{ fontWeight: 600 }}>
-                          한의 {s.kmOpen} · 통증대체 {s.painAltOpen} · 피부 {s.skinAltOpen}
+                          한의 {V3_SITES[s.id].competition.km + V3_SITES[s.id].competition.kmHosp} · 통증 {V3_SITES[s.id].competition.painTotal} · 피부 {V3_SITES[s.id].competition.skinTotal}
                         </span>
                       </div>
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "#6E6E73" }}>최근 3년 폐업률</span>
+                      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", columnGap: 10, rowGap: 2 }}>
+                        <span style={{ color: "#6E6E73", whiteSpace: "nowrap" }}>최근 3년 폐업률</span>
                         <span className="apple-num" style={{ fontWeight: 600, color: s.kmCloseRate3y >= 5 ? "#FF3B30" : "#1D1D1F" }}>
                           한의원 {s.kmCloseRate3y}% · 동네 전체 {s.totalMedCloseRate3y}%
                         </span>
                       </div>
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "#6E6E73" }}>경사도 · 도보</span>
+                      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", columnGap: 10, rowGap: 2 }}>
+                        <span style={{ color: "#6E6E73", whiteSpace: "nowrap" }}>경사도 · 도보</span>
                         <span className="apple-num" style={{ fontWeight: 500 }}>
                           {s.avgSlopePct}% ({s.slopeLabel}, Δ{s.avgElevDiffM}m) · 보행 {s.walkScore}점
                         </span>
                       </div>
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "#6E6E73" }}>일평균 승하차 · 임대료</span>
+                      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", columnGap: 10, rowGap: 2 }}>
+                        <span style={{ color: "#6E6E73", whiteSpace: "nowrap" }}>일평균 승하차 · 임대료</span>
                         <span className="apple-num" style={{ fontWeight: 500 }}>
                           {(s.dailyRidership / 10000).toFixed(1)}만명 · {s.rent}만 ({(item.rentRatio * 100).toFixed(0)}%)
                         </span>
                       </div>
                     </div>
 
-                    <p style={{ margin: 0, fontSize: "0.84rem", color: "#6E6E73", lineHeight: 1.5 }}>
-                      {s.verdict}
-                    </p>
+                    <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", columnGap: 10, rowGap: 2, fontSize: "0.84rem", borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 10 }}>
+                      <span style={{ color: "#6E6E73", whiteSpace: "nowrap" }}>2SFCA 공급공백 · AHP 기본</span>
+                      <span className="apple-num" style={{ fontWeight: 600 }}>
+                        {V3_SITES[s.id].sfca.gapIndex.toFixed(2)}배 · {ahpScore(s, fieldBySite[s.id] ?? DEFAULT_FIELD, item.rentRatio).total.toFixed(1)}점
+                      </span>
+                    </div>
 
                     <div style={{ display: "flex", gap: 8, marginTop: "auto" }}>
                       <button
@@ -397,6 +409,40 @@ export default function App() {
 
             <div style={{ fontSize: "0.78rem", color: "#86868B", lineHeight: 1.6, padding: "4px 4px 0" }}>
               실측 출처: 공공데이터포털 지방행정 인허가정보(2026-08-22 기준 경기·강원 의원·병원 개폐업 원본), Open-Meteo 고도 API(2026-12-18 실측), 서울 열린데이터광장·신분당선·GTX-A/SRT 역별 일평균 승하차(2025~2026), 행정안전부 주민등록인구(2026.05~11), 한국부동산원 임대동향(2026 Q2~Q3). 반경 1km 유효인구·2층 30평 추정 월세는 가정 입력값입니다.
+            </div>
+          </div>
+        )}
+
+        {tab === "index" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2 }}>
+              {regionSites.map((s) => {
+                const act = s.id === selectedSiteId;
+                return (
+                  <button key={s.id} type="button" className="apple-press" onClick={() => selectSite(s.id)}
+                    style={{ minHeight: 38, padding: "0 14px", borderRadius: 999, border: act ? "none" : "1px solid rgba(0,0,0,0.08)", background: act ? "#1D1D1F" : "#FFFFFF", color: act ? "#FFFFFF" : "#1D1D1F", fontSize: "0.84rem", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>
+                    {s.name}
+                  </button>
+                );
+              })}
+            </div>
+            <V3Panel site={activeSite} field={field} onField={setField} rentRatio={currentSim.rentRatio} finalCash={currentSim.finalCash} survived={survivedCount} bepMonth={currentSim.bepMonth} />
+            <section className="apple-card" style={{ padding: "20px 22px" }}>
+              <h2 style={{ margin: "0 0 4px", fontSize: "1.08rem", fontWeight: 700, letterSpacing: "-0.02em" }}>{region === "gyeonggi" ? "경기권" : "원주권"} v2 → v3 비교</h2>
+              <div style={{ fontSize: "0.76rem", color: "#86868B", marginBottom: 6 }}>기본 설계안 기준 · 20개 위기 생존 / 36개월 누적현금</div>
+              {[...regionSites].map((s) => V3_SITES[s.id]).sort((a, b) => (b.v3.survived - a.v3.survived) || (b.v3.finalCash - a.v3.finalCash)).map((r) => (
+                <div key={r.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "9px 0", borderTop: "1px solid rgba(0,0,0,0.06)", fontSize: "0.86rem" }}>
+                  <span style={{ fontWeight: 600 }}>{r.name}</span>
+                  <span className="apple-num" style={{ color: "#6E6E73", textAlign: "right", display: "flex", flexDirection: "column", whiteSpace: "nowrap" }}>
+                    <span>v2 {r.v2.survived}/20 · {fmtManwon(r.v2.finalCash)}</span>
+                    <b style={{ color: "#1D1D1F" }}>v3 {r.v3.survived}/20 · {fmtManwon(r.v3.finalCash)}</b>
+                  </span>
+                </div>
+              ))}
+            </section>
+            <div style={{ fontSize: "0.76rem", color: "#86868B", lineHeight: 1.6, padding: "0 4px" }}>
+              실측: 행정안전부 지방행정 인허가 의원·병원 개폐업 원본(경기·강원, 조회일 2026-08-22)의 기관명·좌표, 행정안전부 주민등록 행정동 인구·65세 이상 비율(2026.11), 국토부 실거래 기반 법정동 아파트 3.3㎡당 매매 중앙값(2026.01~12), 한국부동산원·청약홈 입주예정 물량.
+              추정·가정: 일반의원 진료과목 키워드 분류와 분류 불가분 비율 추정, 좌표 결측 보정, 2SFCA 반경·감쇠·공급 가중치, 경쟁 가중치, 주민특성 연동 계수, AHP 가중치, 현장 점수표 기본값과 배수.
             </div>
           </div>
         )}

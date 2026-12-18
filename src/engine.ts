@@ -1,226 +1,4 @@
-// ============================================================
-// 경기도 한의원 개원 36개월 상권·재무·내부동선 통합 엔진 v2
-// - 2026-08-22 공공데이터포털 경기도 의원·병원 개·폐업 원본 엑셀 반영
-// - 2025~2026 역 일평균 승하차 인원 & 판교테크노밸리 직장인구 반영
-// - 2026-12-18 Open-Meteo 실측 해발고도(m) & 경사도(%) 보행저항 반영
-// ============================================================
-
-export interface Competitor {
-  name: string;
-  distM: number;
-  scale: number;
-}
-
-export type RegionKey = "gyeonggi" | "wonju";
-
-export interface SiteData {
-  id: string;
-  region: RegionKey;
-  name: string;
-  station: string;
-  dong: string;
-  archetype: string;
-  lat: number;
-  lng: number;
-  naverQuery: string;
-  // 인구·유동 (실측 + 추정)
-  dongPop: number;
-  avgAge: number;
-  p1km: number;
-  dailyRidership: number;
-  daytimeOfficePop: number;
-  sTarget: { pain: number; fatigue: number; skin: number };
-  // 미시 입지
-  stationDistM: number;
-  busStops300m: number;
-  floor: number;
-  block: "corner" | "middle" | "alley";
-  frontageM: number;
-  parking: number;
-  // 실측 고도·경사도 (Open-Meteo)
-  elevationM: number;
-  avgElevDiffM: number;
-  avgSlopePct: number;
-  maxSlopePct: number;
-  slopeLabel: string;
-  // 도보 접근성
-  walkScore: number;
-  walkNote: string;
-  // 실측 경기도 개·폐업 통계 (2026-08-22 공공데이터포털)
-  kmOpen: number;
-  kmClosed3y: number;
-  kmCloseRate3y: number;
-  painAltOpen: number;
-  painAltClosed3y: number;
-  skinAltOpen: number;
-  skinAltClosed3y: number;
-  internalOpen: number;
-  totalMedCloseRate3y: number;
-  densityPer10k: number;
-  // 임대료
-  rent1FPerPyeong: number;
-  vacancyPct: number;
-  rent: number;
-  deposit: number;
-  competitors: Competitor[];
-  verdict: string;
-}
-
-export const SITES: SiteData[] = [
-  {
-    id: "samsong",
-    region: "gyeonggi",
-    name: "고양 삼송",
-    station: "삼송역 (3호선)",
-    dong: "삼송1·2동",
-    archetype: "저임대 · 저경쟁 · 중장년 신도시",
-    lat: 37.6531,
-    lng: 126.8955,
-    naverQuery: "삼송역 삼송동 한의원",
-    dongPop: 50062,
-    avgAge: 43.2,
-    p1km: 42000,
-    dailyRidership: 37577,
-    daytimeOfficePop: 12000,
-    sTarget: { pain: 0.44, fatigue: 0.32, skin: 0.24 },
-    stationDistM: 260,
-    busStops300m: 4,
-    floor: 2,
-    block: "middle",
-    frontageM: 8.0,
-    parking: 6,
-    elevationM: 21,
-    avgElevDiffM: 4.3,
-    avgSlopePct: 1.7,
-    maxSlopePct: 4.4,
-    slopeLabel: "평지",
-    walkScore: 76,
-    walkNote: "지상 횡단보도 중심이나 역세권 평탄 보행로 확보, 스타필드 방향 보행량 양호",
-    kmOpen: 11,
-    kmClosed3y: 0,
-    kmCloseRate3y: 0.0,
-    painAltOpen: 2,
-    painAltClosed3y: 0,
-    skinAltOpen: 1,
-    skinAltClosed3y: 0,
-    internalOpen: 4,
-    totalMedCloseRate3y: 3.6,
-    densityPer10k: 2.2,
-    rent1FPerPyeong: 9.1,
-    vacancyPct: 5.8,
-    rent: 270,
-    deposit: 3500,
-    competitors: [
-      { name: "삼송스마트한의원", distM: 220, scale: 1.0 },
-      { name: "경희우소한의원", distM: 310, scale: 1.0 },
-      { name: "삼송채움한의원", distM: 390, scale: 1.0 },
-      { name: "삼송하나로한의원", distM: 470, scale: 0.9 },
-      { name: "경희용한의원", distM: 550, scale: 0.9 },
-      { name: "오케이한의원", distM: 640, scale: 0.9 },
-      { name: "천수한의원", distM: 740, scale: 0.8 },
-      { name: "성제국한의원", distM: 830, scale: 0.8 },
-      { name: "삼송경희한의원", distM: 920, scale: 0.9 },
-    ],
-    verdict: "정형·통증 대체경쟁 2곳·폐업 0건·평지·저임대료가 겹친 압도적 1순위.",
-  },
-  {
-    id: "suji",
-    region: "gyeonggi",
-    name: "용인 수지",
-    station: "수지구청역 (신분당선)",
-    dong: "풍덕천1·2동",
-    archetype: "대형 성숙 주거지 · 통증 수요 최강",
-    lat: 37.3227,
-    lng: 127.0954,
-    naverQuery: "수지구청역 풍덕천동 한의원",
-    dongPop: 71017,
-    avgAge: 40.4,
-    p1km: 62000,
-    dailyRidership: 30220,
-    daytimeOfficePop: 15000,
-    sTarget: { pain: 0.46, fatigue: 0.30, skin: 0.24 },
-    stationDistM: 240,
-    busStops300m: 6,
-    floor: 2,
-    block: "middle",
-    frontageM: 8.0,
-    parking: 5,
-    elevationM: 79,
-    avgElevDiffM: 4.8,
-    avgSlopePct: 1.9,
-    maxSlopePct: 4.0,
-    slopeLabel: "평지",
-    walkScore: 80,
-    walkNote: "수지구청역 사거리 평탄 생활밀착 보행권 · 광역/마을버스 환승 밀집",
-    kmOpen: 24,
-    kmClosed3y: 0,
-    kmCloseRate3y: 0.0,
-    painAltOpen: 9,
-    painAltClosed3y: 3,
-    skinAltOpen: 3,
-    skinAltClosed3y: 0,
-    internalOpen: 10,
-    totalMedCloseRate3y: 3.8,
-    densityPer10k: 3.38,
-    rent1FPerPyeong: 10.3,
-    vacancyPct: 5.1,
-    rent: 340,
-    deposit: 5000,
-    competitors: [
-      { name: "늘온한의원", distM: 190, scale: 1.0 },
-      { name: "수지OK경희한의원", distM: 240, scale: 1.1 },
-      { name: "수지힘찬한의원", distM: 290, scale: 1.1 },
-      { name: "경희본한의원", distM: 340, scale: 1.0 },
-      { name: "수지소생한의원", distM: 390, scale: 1.0 },
-      { name: "참조은한의원", distM: 440, scale: 0.9 },
-      { name: "수지온한의원", distM: 500, scale: 1.0 },
-      { name: "서울경희한의원", distM: 560, scale: 1.0 },
-      { name: "수지한의원", distM: 620, scale: 1.0 },
-      { name: "가온한의원", distM: 690, scale: 0.9 },
-      { name: "한샘한의원", distM: 760, scale: 0.9 },
-      { name: "청담한의원", distM: 830, scale: 0.9 },
-      { name: "숨쉬는한의원", distM: 910, scale: 0.8 },
-    ],
-    verdict: "정형·통증 9곳 경쟁이 있으나 7.1만명 배후와 평지 입지로 안정적 2위.",
-  },
-  {
-    id: "dongtan",
-    region: "gyeonggi",
-    name: "화성 동탄2",
-    station: "동탄역 (GTX-A·SRT)",
-    dong: "청계동·오산동",
-    archetype: "젊은 가족 · 대체경쟁 희소",
-    lat: 37.2003,
-    lng: 127.0977,
-    naverQuery: "동탄역 청계동 한의원",
-    dongPop: 52624,
-    avgAge: 34.7,
-    p1km: 46000,
-    dailyRidership: 21895,
-    daytimeOfficePop: 20000,
-    sTarget: { pain: 0.34, fatigue: 0.38, skin: 0.28 },
-    stationDistM: 280,
-    busStops300m: 4,
-    floor: 2,
-    block: "middle",
-    frontageM: 8.0,
-    parking: 6,
-    elevationM: 60,
-    avgElevDiffM: 6.8,
-    avgSlopePct: 2.7,
-    maxSlopePct: 4.8,
-    slopeLabel: "완만 경사",
-    walkScore: 74,
-    walkNote: "경부지하화 상부 보행로 개통으로 동서 단절 개선 중, 역~상권 완만 경사",
-    kmOpen: 13,
-    kmClosed3y: 0,
-    kmCloseRate3y: 0.0,
-    painAltOpen: 2,
-    painAltClosed3y: 0,
-    skinAltOpen: 2,
-    skinAltClosed3y: 0,
-    internalOpen: 3,
-    totalMedCloseRate3y: 2.2,
+[... earlier output omitted: 223 lines, 5798 characters dropped from the start ...]
     densityPer10k: 2.47,
     rent1FPerPyeong: 11.7,
     vacancyPct: 2.8,
@@ -879,9 +657,22 @@ export interface SimSeriesPoint {
   cash: number;
 }
 
+export interface V3Adjust {
+  painPress: number;
+  skinPress: number;
+  gapMult: number;
+  priceMultNon급여: number;
+  skinDemandMult: number;
+  painChurn: number;
+  rampSlope: number;
+  accessMult: number;
+}
+
 export interface SimResult {
   finalCash: number;
   depletionMonth: number | null;
+  /** 36개월 시점에 월 영업이익이 흑자이면 그 흑자가 이어지기 시작한 월, 아니면 null */
+  bepMonth: number | null;
   m36Rev: number;
   rBe: number;
   expNewDay: number;
@@ -962,8 +753,10 @@ export function simulate36m(
   flowCfg: FlowConfig,
   realisticMode: boolean,
   crisis?: CrisisSpec,
-  keepSeries = false
+  keepSeries = false,
+  v3?: V3Adjust
 ): SimResult {
+  const useV3 = realisticMode && !!v3;
   const shares = { pain: design.painShare, fatigue: design.fatigueShare, skin: design.skinShare };
   const marketing = design.marketing * (crisis?.marketingMult ?? 1);
   const capex = design.capex;
@@ -987,7 +780,8 @@ export function simulate36m(
     bus * fl * blk *
     (1 + Math.min(0.15, site.frontageM * 0.012)) *
     (1 + Math.min(0.08, site.parking * 0.01)) *
-    (crisis?.accessMult ?? 1);
+    (crisis?.accessMult ?? 1) *
+    (useV3 ? v3!.accessMult : 1);
 
   const aAcc = {
     pain: Math.pow(aRaw * sc, LOC_SENS.pain),
@@ -999,10 +793,20 @@ export function simulate36m(
   for (let i = 0; i < site.competitors.length; i++) {
     kmPress += site.competitors[i].scale * Math.exp(-site.competitors[i].distM / 800);
   }
+  let extraPress = 0;
   if (crisis?.extraComp) {
-    for (const [dm, s] of crisis.extraComp) kmPress += s * Math.exp(-dm / 800);
+    for (const [dm, s] of crisis.extraComp) {
+      kmPress += s * Math.exp(-dm / 800);
+      extraPress += s * Math.exp(-dm / 800);
+    }
   }
-  const cComp = realisticMode
+  const cComp = useV3
+    ? {
+        pain: 1 / (1 + v3!.painPress + extraPress),
+        fatigue: 1 / (1 + kmPress + site.internalOpen * 0.15 * 0.57),
+        skin: 1 / (1 + v3!.skinPress + extraPress),
+      }
+    : realisticMode
     ? {
         pain: 1 / (1 + kmPress + site.painAltOpen * 0.45 * 0.57),
         fatigue: 1 / (1 + kmPress + site.internalOpen * 0.15 * 0.57),
@@ -1029,6 +833,7 @@ export function simulate36m(
   let active = { pain: 0, fatigue: 0, skin: 0 };
   const series: SimSeriesPoint[] = [];
   let depletionMonth: number | null = null;
+  let bepMonth: number | null = null;
   let revPrev1 = 0;
   let revPrev2 = 0;
   let lastFlow: FlowResult | null = null;
@@ -1036,18 +841,18 @@ export function simulate36m(
   let lastRev = 0;
 
   for (let t = 1; t <= MONTHS; t++) {
-    const ramp = Math.min(1, 0.35 + 0.065 * t);
+    const ramp = Math.min(1, 0.35 + (useV3 ? v3!.rampSlope : 0.065) * t);
     const nNew = {
-      pain: effPop.pain * site.sTarget.pain * R_NEW.pain * aAcc.pain * cComp.pain * mMkt * ramp * (0.5 + shares.pain) * (crisis?.newMult ?? 1) * (crisis?.newMult_pain ?? 1),
-      fatigue: effPop.fatigue * site.sTarget.fatigue * R_NEW.fatigue * aAcc.fatigue * cComp.fatigue * mMkt * ramp * (0.5 + shares.fatigue) * (crisis?.newMult ?? 1) * (crisis?.newMult_fatigue ?? 1),
-      skin: effPop.skin * site.sTarget.skin * R_NEW.skin * aAcc.skin * cComp.skin * mMkt * ramp * (0.5 + shares.skin) * (crisis?.newMult ?? 1) * (crisis?.newMult_skin ?? 1),
+      pain: effPop.pain * site.sTarget.pain * R_NEW.pain * aAcc.pain * cComp.pain * mMkt * ramp * (0.5 + shares.pain) * (crisis?.newMult ?? 1) * (crisis?.newMult_pain ?? 1) * (useV3 ? v3!.gapMult : 1),
+      fatigue: effPop.fatigue * site.sTarget.fatigue * R_NEW.fatigue * aAcc.fatigue * cComp.fatigue * mMkt * ramp * (0.5 + shares.fatigue) * (crisis?.newMult ?? 1) * (crisis?.newMult_fatigue ?? 1) * (useV3 ? v3!.gapMult : 1),
+      skin: effPop.skin * site.sTarget.skin * R_NEW.skin * aAcc.skin * cComp.skin * mMkt * ramp * (0.5 + shares.skin) * (crisis?.newMult ?? 1) * (crisis?.newMult_skin ?? 1) * (useV3 ? v3!.gapMult * v3!.skinDemandMult : 1),
     };
 
     const crossIn = { pain: 0, fatigue: 0, skin: 0 };
     for (const [src, dst, rt] of CROSS) crossIn[dst] += active[src] * rt;
     const chAdd = crisis?.churnAdd ?? 0;
     active = {
-      pain: active.pain * (1 - Math.min(0.95, CHURN.pain + chAdd)) + nNew.pain + crossIn.pain,
+      pain: active.pain * (1 - Math.min(0.95, (useV3 ? v3!.painChurn : CHURN.pain) + chAdd)) + nNew.pain + crossIn.pain,
       fatigue: active.fatigue * (1 - Math.min(0.95, CHURN.fatigue + chAdd)) + nNew.fatigue + crossIn.fatigue,
       skin: active.skin * (1 - Math.min(0.95, CHURN.skin + chAdd)) + nNew.skin + crossIn.skin,
     };
@@ -1064,8 +869,12 @@ export function simulate36m(
       : Math.min(0.6, erlangCWaitMin(peakArr, beds, wTreat) * 0.008);
 
     const bn = (reqMin > 1e-6 ? Math.min(1, bedAvailMin / reqMin) : 1) * (1 - churnWait);
-    const rev = (active.pain * PRICE.pain * (crisis?.priceMult_pain ?? 1) + active.fatigue * PRICE.fatigue + active.skin * PRICE.skin) * bn;
+    const pm = useV3 ? v3!.priceMultNon급여 : 1;
+    const rev = (active.pain * PRICE.pain * (crisis?.priceMult_pain ?? 1) + active.fatigue * PRICE.fatigue * pm + active.skin * PRICE.skin * pm) * bn;
     const fixed = rent + staff * salary + marketing + otherFixed;
+    const monthlyProfit = rev * (1 - varRate) - fixed;
+    if (monthlyProfit >= 0) bepMonth = t;
+    else bepMonth = null;
     const profit = rev * (1 - varRate) - fixed - interest;
 
     let cf: number;
@@ -1092,12 +901,14 @@ export function simulate36m(
   }
 
   const rBe = (rent + staff * salary + marketing + otherFixed) / Math.max(0.05, 1 - varRate);
-  const wPrice = shares.pain * PRICE.pain + shares.fatigue * PRICE.fatigue + shares.skin * PRICE.skin;
+  const pmBe = useV3 ? v3!.priceMultNon급여 : 1;
+  const wPrice = shares.pain * PRICE.pain + shares.fatigue * PRICE.fatigue * pmBe + shares.skin * PRICE.skin * pmBe;
   const reqNewDay = ((rBe / wPrice) * 0.4) / Math.max(1, workDays);
 
   return {
     finalCash: Number(cash.toFixed(1)),
     depletionMonth,
+    bepMonth,
     m36Rev: Number(lastRev.toFixed(1)),
     rBe: Number(rBe.toFixed(1)),
     expNewDay: Number(lastNewDay.toFixed(2)),
