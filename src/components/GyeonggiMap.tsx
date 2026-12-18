@@ -101,7 +101,7 @@ export function GyeonggiMap({
     });
 
     if (bounds.length > 0) {
-      map.fitBounds(bounds, { padding: [34, 34], maxZoom: 11 });
+      map.flyToBounds(bounds, { padding: [34, 34], maxZoom: 12, duration: 0.6 });
     }
   }, [items, selectedId, onSelect]);
 

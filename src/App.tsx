@@ -10,6 +10,7 @@ import {
   simulate36m,
   type DesignParams,
   type FlowConfig,
+  type RegionKey,
   type SiteData,
 } from "./engine";
 import {
@@ -29,13 +30,16 @@ function statusColor(tier: "safe" | "warn" | "danger") {
 }
 
 export default function App() {
+  const [region, setRegion] = useState<RegionKey>("gyeonggi");
   const [tab, setTab] = useState<TabKey>("sites");
   const [realisticMode, setRealisticMode] = useState<boolean>(true);
   const [selectedSiteId, setSelectedSiteId] = useState<string>("samsong");
 
+  const regionSites = useMemo(() => SITES.filter((s) => s.region === region), [region]);
+
   const baseSite = useMemo(
-    () => SITES.find((s) => s.id === selectedSiteId) ?? SITES[0],
-    [selectedSiteId]
+    () => regionSites.find((s) => s.id === selectedSiteId) ?? regionSites[0],
+    [regionSites, selectedSiteId]
   );
 
   const [overrides, setOverrides] = useState({
@@ -69,6 +73,12 @@ export default function App() {
     }
   }, []);
 
+  const switchRegion = useCallback((r: RegionKey) => {
+    setRegion(r);
+    const first = SITES.find((x) => x.region === r);
+    if (first) selectSite(first.id);
+  }, [selectSite]);
+
   const activeSite: SiteData = useMemo(
     () => ({ ...baseSite, ...overrides }),
     [baseSite, overrides]
@@ -76,7 +86,7 @@ export default function App() {
 
   // 6개 후보지 순위 계산
   const rankedSites: RankedSite[] = useMemo(() => {
-    return SITES.map((s) => {
+    return regionSites.map((s) => {
       const base = simulate36m(s, DEFAULT_DESIGN, DEFAULT_FLOW, realisticMode);
       let survived = 0;
       for (const c of CRISES) {
@@ -97,7 +107,7 @@ export default function App() {
         tier,
       };
     }).sort((a, b) => (b.survived !== a.survived ? b.survived - a.survived : b.finalCash - a.finalCash));
-  }, [realisticMode]);
+  }, [regionSites, realisticMode]);
 
   // 현재 사이트 시뮬레이션
   const currentSim = useMemo(
@@ -196,8 +206,8 @@ export default function App() {
         <div className="sticky-inner">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
             <div>
-              <h1 style={{ margin: 0, fontSize: "1.18rem", fontWeight: 700, letterSpacing: "-0.025em" }}>
-                경기권 한의원 개원 시뮬레이터
+              <h1 style={{ margin: 0, fontSize: "1.16rem", fontWeight: 700, letterSpacing: "-0.025em" }}>
+                {region === "gyeonggi" ? "경기권" : "원주권"} 한의원 개원 시뮬레이터
               </h1>
               <div style={{ fontSize: "0.78rem", color: "#6E6E73" }}>
                 실측 개·폐업 · 정형/통증/피부 교차경쟁 · 고도 경사 · 승하차 반영
@@ -224,7 +234,17 @@ export default function App() {
             </button>
           </div>
 
-          <AppleSegmented<TabKey>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(130px, 190px) 1fr", gap: 8, alignItems: "center" }}>
+            <AppleSegmented<RegionKey>
+              compact
+              options={[
+                { value: "gyeonggi", label: "경기권 (6)" },
+                { value: "wonju", label: "원주권 (6)" },
+              ]}
+              value={region}
+              onChange={switchRegion}
+            />
+            <AppleSegmented<TabKey>
             options={[
               { value: "sites", label: "후보지" },
               { value: "sim", label: "시뮬레이터" },
@@ -234,6 +254,7 @@ export default function App() {
             value={tab}
             onChange={setTab}
           />
+          </div>
         </div>
       </header>
 
@@ -375,7 +396,7 @@ export default function App() {
             </div>
 
             <div style={{ fontSize: "0.78rem", color: "#86868B", lineHeight: 1.6, padding: "4px 4px 0" }}>
-              실측 출처: 공공데이터포털 지방행정 인허가정보(2026-08-22 기준 경기도 의원·병원 개폐업 원본), Open-Meteo 고도 API(2026-12-18 실측), 서울 열린데이터광장·신분당선·GTX-A/SRT 역별 일평균 승하차(2025~2026), 행정안전부 주민등록인구(2026.05~11), 한국부동산원 임대동향(2026 Q2~Q3). 반경 1km 유효인구·2층 30평 추정 월세는 가정 입력값입니다.
+              실측 출처: 공공데이터포털 지방행정 인허가정보(2026-08-22 기준 경기·강원 의원·병원 개폐업 원본), Open-Meteo 고도 API(2026-12-18 실측), 서울 열린데이터광장·신분당선·GTX-A/SRT 역별 일평균 승하차(2025~2026), 행정안전부 주민등록인구(2026.05~11), 한국부동산원 임대동향(2026 Q2~Q3). 반경 1km 유효인구·2층 30평 추정 월세는 가정 입력값입니다.
             </div>
           </div>
         )}
@@ -387,7 +408,7 @@ export default function App() {
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {/* 후보지 빠른 선택 스트립 */}
             <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2 }}>
-              {SITES.map((s) => {
+              {regionSites.map((s) => {
                 const act = s.id === selectedSiteId;
                 return (
                   <button
