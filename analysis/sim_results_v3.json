@@ -1,4 +1,3441 @@
-[... earlier output omitted: 3438 lines, 65708 characters dropped from the start ...]
+{
+ "version": "v3",
+ "sites": [
+  {
+   "id": "samsong",
+   "region": "gyeonggi",
+   "name": "고양 삼송",
+   "v2": {
+    "survived": 20,
+    "finalCash": 24317.4,
+    "margin": 1.4
+   },
+   "v3": {
+    "survived": 20,
+    "finalCash": 14174.3,
+    "margin": 1.11,
+    "rentRatio": 0.147,
+    "depletionMonth": null,
+    "cComp": {
+     "pain": 0.133,
+     "fatigue": 0.177,
+     "skin": 0.129
+    }
+   },
+   "competition": {
+    "km": 8,
+    "kmHosp": 0,
+    "painSpec": 2,
+    "painHosp": 0,
+    "painKw": 0,
+    "skinSpec": 1,
+    "skinPlastic": 0,
+    "skinKw": 1,
+    "generalTotal": 4,
+    "generalUnclassified": 3,
+    "hospUnclassified": 0,
+    "imputedCoordCount": 0,
+    "names": {
+     "pain_spec": [
+      "삼송서울정형외과의원",
+      "삼송하나로정형외과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [],
+     "skin_spec": [
+      "우아한피부과의원"
+     ],
+     "skin_plastic": [],
+     "skin_kw": [
+      "타토아의원"
+     ],
+     "km_hosp": [],
+     "hosp_unclassified": []
+    },
+    "generalUnclassifiedNames": [
+     "드림인삼송의원",
+     "보람의원",
+     "인더핑크의원"
+    ],
+    "skinEstFromUnclassified": 0.6,
+    "painEstFromUnclassified": 0.2,
+    "painTotal": 2.2,
+    "skinTotal": 2.6,
+    "list": [
+     {
+      "name": "삼송하나로한의원",
+      "cat": "km",
+      "distM": 615,
+      "coordSrc": "original"
+     },
+     {
+      "name": "인더핑크의원",
+      "cat": "general",
+      "distM": 672,
+      "coordSrc": "original"
+     },
+     {
+      "name": "삼송하나로정형외과의원",
+      "cat": "pain_spec",
+      "distM": 615,
+      "coordSrc": "original"
+     },
+     {
+      "name": "타토아의원",
+      "cat": "skin_kw",
+      "distM": 54,
+      "coordSrc": "original"
+     },
+     {
+      "name": "우아한피부과의원",
+      "cat": "skin_spec",
+      "distM": 122,
+      "coordSrc": "original"
+     },
+     {
+      "name": "삼송채움한의원",
+      "cat": "km",
+      "distM": 429,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희우소한의원",
+      "cat": "km",
+      "distM": 116,
+      "coordSrc": "original"
+     },
+     {
+      "name": "삼송서울정형외과의원",
+      "cat": "pain_spec",
+      "distM": 53,
+      "coordSrc": "original"
+     },
+     {
+      "name": "오케이한의원",
+      "cat": "km",
+      "distM": 53,
+      "coordSrc": "original"
+     },
+     {
+      "name": "삼송스마트한의원",
+      "cat": "km",
+      "distM": 54,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희용한의원",
+      "cat": "km",
+      "distM": 656,
+      "coordSrc": "original"
+     },
+     {
+      "name": "드림인삼송의원",
+      "cat": "general",
+      "distM": 631,
+      "coordSrc": "original"
+     },
+     {
+      "name": "성제국한의원",
+      "cat": "km",
+      "distM": 154,
+      "coordSrc": "original"
+     },
+     {
+      "name": "천수한의원",
+      "cat": "km",
+      "distM": 163,
+      "coordSrc": "original"
+     },
+     {
+      "name": "보람의원",
+      "cat": "general",
+      "distM": 139,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.0004238074646058355,
+    "supplyPoints": 43,
+    "demandPopInD0": 50062,
+    "gapIndex": 0.9581574173064593,
+    "Aper100k": 42.38074646058355
+   },
+   "demo": {
+    "elderly": 18.0,
+    "elderlySrc": "삼송1동 15.1%·삼송2동 20.3% 인구가중",
+    "pop3y": -0.6,
+    "price": 3415,
+    "priceDong": "삼송동",
+    "pipeline": 0,
+    "pipelineNote": "확인된 예정 물량 없음(미조사 아님: 공개 목록에서 확인 못함)",
+    "spendingIndex": 61.0,
+    "growthIndex": 48.2
+   },
+   "factors": {
+    "gap": 0.9581574173064593,
+    "gapMult": 0.9936090303052137,
+    "spend": 61.0,
+    "priceMultNon급여": 1.04118,
+    "skinDemandMult": 1.0343166666666668,
+    "elderly": 18.0,
+    "painChurnDelta": -0.011975,
+    "officeRatio": 0.23970276856697695,
+    "growth": 48.2,
+    "rampSlope": 0.05525
+   },
+   "ahpDefault": 59.4,
+   "ahpParts": {
+    "market": 36.0,
+    "access": 73.9,
+    "physical": 68.0,
+    "cost": 84.0
+   }
+  },
+  {
+   "id": "suji",
+   "region": "gyeonggi",
+   "name": "용인 수지",
+   "v2": {
+    "survived": 18,
+    "finalCash": 10624.4,
+    "margin": 1.06
+   },
+   "v3": {
+    "survived": 1,
+    "finalCash": -7838.6,
+    "margin": 0.61,
+    "rentRatio": 0.322,
+    "depletionMonth": 17,
+    "cComp": {
+     "pain": 0.051,
+     "fatigue": 0.114,
+     "skin": 0.051
+    }
+   },
+   "competition": {
+    "km": 19,
+    "kmHosp": 0,
+    "painSpec": 9,
+    "painHosp": 0,
+    "painKw": 2,
+    "skinSpec": 3,
+    "skinPlastic": 2,
+    "skinKw": 5,
+    "generalTotal": 11,
+    "generalUnclassified": 4,
+    "hospUnclassified": 2,
+    "imputedCoordCount": 3,
+    "names": {
+     "pain_spec": [
+      "김상현마취통증의학과의원",
+      "모두탑365정형외과의원",
+      "서울바로정형외과의원",
+      "수지365구정형외과내과의원",
+      "수지서울정형외과의원",
+      "수지정형외과의원",
+      "수지한빛정형외과의원",
+      "이상봉마취통증의학과의원",
+      "차호인정형외과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [
+      "서울마디튼튼의원",
+      "연세탑튼튼의원"
+     ],
+     "skin_spec": [
+      "성모웰피부과의원",
+      "아름담피부과의원",
+      "제이앤지(J&G)피부과의원"
+     ],
+     "skin_plastic": [
+      "고은하늘성형외과의원",
+      "더미스성형외과의원"
+     ],
+     "skin_kw": [
+      "SJ美의원",
+      "메이퓨어의원",
+      "밴스의원",
+      "블리비의원",
+      "스노우의원"
+     ],
+     "km_hosp": [],
+     "hosp_unclassified": [
+      "우리호병원",
+      "하늘빛어린이병원"
+     ]
+    },
+    "generalUnclassifiedNames": [
+     "미아뜨의원",
+     "수지구청역서울탑본의원",
+     "의료법인녹십자의료재단 녹십자의원",
+     "최원석유에스준의원"
+    ],
+    "skinEstFromUnclassified": 0.9,
+    "painEstFromUnclassified": 0.2,
+    "painTotal": 11.2,
+    "skinTotal": 10.9,
+    "list": [
+     {
+      "name": "블리비의원",
+      "cat": "skin_kw",
+      "distM": 131,
+      "coordSrc": "original"
+     },
+     {
+      "name": "모두탑365정형외과의원",
+      "cat": "pain_spec",
+      "distM": 288,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지365구정형외과내과의원",
+      "cat": "pain_spec",
+      "distM": 88,
+      "coordSrc": "original"
+     },
+     {
+      "name": "밴스의원",
+      "cat": "skin_kw",
+      "distM": 181,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울바로정형외과의원",
+      "cat": "pain_spec",
+      "distM": 26,
+      "coordSrc": "original"
+     },
+     {
+      "name": "연세탑튼튼의원",
+      "cat": "pain_kw",
+      "distM": 843,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지구청역서울탑본의원",
+      "cat": "general",
+      "distM": 66,
+      "coordSrc": "original"
+     },
+     {
+      "name": "스노우의원",
+      "cat": "skin_kw",
+      "distM": 106,
+      "coordSrc": "original"
+     },
+     {
+      "name": "가온한의원",
+      "cat": "km",
+      "distM": 157,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지한의원",
+      "cat": "km",
+      "distM": 54,
+      "coordSrc": "original"
+     },
+     {
+      "name": "메이퓨어의원",
+      "cat": "skin_kw",
+      "distM": 37,
+      "coordSrc": "original"
+     },
+     {
+      "name": "참조은한의원",
+      "cat": "km",
+      "distM": 26,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울마디튼튼의원",
+      "cat": "pain_kw",
+      "distM": 26,
+      "coordSrc": "original"
+     },
+     {
+      "name": "제이앤지(J&G)피부과의원",
+      "cat": "skin_spec",
+      "distM": 528,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지한빛정형외과의원",
+      "cat": "pain_spec",
+      "distM": 528,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지온한의원",
+      "cat": "km",
+      "distM": 174,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지OK경희한의원",
+      "cat": "km",
+      "distM": 320,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지힘찬한의원",
+      "cat": "km",
+      "distM": 135,
+      "coordSrc": "original"
+     },
+     {
+      "name": "늘온한의원",
+      "cat": "km",
+      "distM": 132,
+      "coordSrc": "original"
+     },
+     {
+      "name": "더미스성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 135,
+      "coordSrc": "original"
+     },
+     {
+      "name": "자연아이한방소아과한의원",
+      "cat": "km",
+      "distM": 134,
+      "coordSrc": "original"
+     },
+     {
+      "name": "SJ美의원",
+      "cat": "skin_kw",
+      "distM": 93,
+      "coordSrc": "original"
+     },
+     {
+      "name": "한샘한의원",
+      "cat": "km",
+      "distM": 486,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지강한의원",
+      "cat": "km",
+      "distM": 37,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미아뜨의원",
+      "cat": "general",
+      "distM": 72,
+      "coordSrc": "original"
+     },
+     {
+      "name": "아름담피부과의원",
+      "cat": "skin_spec",
+      "distM": 78,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동한한의원",
+      "cat": "km",
+      "distM": 96,
+      "coordSrc": "original"
+     },
+     {
+      "name": "숨쉬는한의원",
+      "cat": "km",
+      "distM": 66,
+      "coordSrc": "original"
+     },
+     {
+      "name": "김상현마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 486,
+      "coordSrc": "original"
+     },
+     {
+      "name": "의료법인녹십자의료재단 녹십자의원",
+      "cat": "general",
+      "distM": 791,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지소생한의원",
+      "cat": "km",
+      "distM": 78,
+      "coordSrc": "original"
+     },
+     {
+      "name": "고은하늘성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 66,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지서울정형외과의원",
+      "cat": "pain_spec",
+      "distM": 213,
+      "coordSrc": "original"
+     },
+     {
+      "name": "이상봉마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 78,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수지정형외과의원",
+      "cat": "pain_spec",
+      "distM": 152,
+      "coordSrc": "original"
+     },
+     {
+      "name": "소망한의원",
+      "cat": "km",
+      "distM": 152,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울경희한의원",
+      "cat": "km",
+      "distM": 374,
+      "coordSrc": "original"
+     },
+     {
+      "name": "최원석유에스준의원",
+      "cat": "general",
+      "distM": 26,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희본한의원",
+      "cat": "km",
+      "distM": 72,
+      "coordSrc": "original"
+     },
+     {
+      "name": "청담한의원",
+      "cat": "km",
+      "distM": 747,
+      "coordSrc": "original"
+     },
+     {
+      "name": "성모웰피부과의원",
+      "cat": "skin_spec",
+      "distM": 66,
+      "coordSrc": "original"
+     },
+     {
+      "name": "강경태한의원",
+      "cat": "km",
+      "distM": 753,
+      "coordSrc": "original"
+     },
+     {
+      "name": "차호인정형외과의원",
+      "cat": "pain_spec",
+      "distM": 93,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수강한의원",
+      "cat": "km",
+      "distM": 97,
+      "coordSrc": "original"
+     },
+     {
+      "name": "하늘빛어린이병원",
+      "cat": "hosp_unclassified",
+      "distM": 843,
+      "coordSrc": "imputed_road"
+     },
+     {
+      "name": "우리호병원",
+      "cat": "hosp_unclassified",
+      "distM": 72,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.00038537486583200024,
+    "supplyPoints": 209,
+    "demandPopInD0": 481731,
+    "gapIndex": 1.053712376507059,
+    "Aper100k": 38.53748658320002
+   },
+   "demo": {
+    "elderly": 13.6,
+    "elderlySrc": "풍덕천1동 17.4%·풍덕천2동 10.8% 인구가중",
+    "pop3y": -7.5,
+    "pop3yNote": "풍덕천1동 2026년 -13.9%는 행정동 경계 조정 가능성",
+    "price": 4569,
+    "priceDong": "풍덕천동",
+    "pipeline": 0,
+    "pipelineNote": "리모델링 추진 단지는 있으나 세대수 미확인",
+    "spendingIndex": 72.9,
+    "growthIndex": 27.5
+   },
+   "factors": {
+    "gap": 1.053712376507059,
+    "gapMult": 1.007878804507596,
+    "spend": 72.9,
+    "priceMultNon급여": 1.06974,
+    "skinDemandMult": 1.0581166666666666,
+    "elderly": 13.6,
+    "painChurnDelta": 0.0012249999999999995,
+    "officeRatio": 0.21121703254150415,
+    "growth": 27.5,
+    "rampSlope": 0.05525
+   },
+   "ahpDefault": 54.4,
+   "ahpParts": {
+    "market": 38.4,
+    "access": 74.8,
+    "physical": 68.0,
+    "cost": 42.4
+   }
+  },
+  {
+   "id": "dongtan",
+   "region": "gyeonggi",
+   "name": "화성 동탄2",
+   "v2": {
+    "survived": 11,
+    "finalCash": 2914.3,
+    "margin": 0.86
+   },
+   "v3": {
+    "survived": 0,
+    "finalCash": -9065.9,
+    "margin": 0.61,
+    "rentRatio": 0.359,
+    "depletionMonth": 16,
+    "cComp": {
+     "pain": 0.093,
+     "fatigue": 0.151,
+     "skin": 0.08
+    }
+   },
+   "competition": {
+    "km": 12,
+    "kmHosp": 0,
+    "painSpec": 4,
+    "painHosp": 0,
+    "painKw": 2,
+    "skinSpec": 4,
+    "skinPlastic": 2,
+    "skinKw": 4,
+    "generalTotal": 24,
+    "generalUnclassified": 18,
+    "hospUnclassified": 0,
+    "imputedCoordCount": 7,
+    "names": {
+     "pain_spec": [
+      "동탄대방튼튼재활의학과의원",
+      "동탄마취통증의학과의원",
+      "동탄연세정형외과의원",
+      "신나는신경외과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [
+      "동탄바로척의원",
+      "동탄역튼튼척의원"
+     ],
+     "skin_spec": [
+      "노블피부과의원",
+      "더메이피부과의원",
+      "동탄오라클피부과의원",
+      "빌라드스킨피부과의원"
+     ],
+     "skin_plastic": [
+      "나노성형외과의원",
+      "플랜에이성형외과의원"
+     ],
+     "skin_kw": [
+      "동탄스노우의원",
+      "뷰티라운지의원",
+      "슈링톡스의원",
+      "오직탄력의원"
+     ],
+     "km_hosp": [],
+     "hosp_unclassified": []
+    },
+    "generalUnclassifiedNames": [
+     "동탄맥스웰의원",
+     "동탄메디365의원",
+     "동탄아이디의원",
+     "동탄헤스티아여성의원",
+     "디온여성의원",
+     "레벨업의원",
+     "리프탑의원",
+     "메디피움동탄의원",
+     "뮤즈의원",
+     "뷰레스트의원",
+     "샤인룩스의원",
+     "서울연합의원",
+     "위대한탄생여성의원",
+     "의료법인 마리아의료재단 동탄마리아의원",
+     "잇츠미의원",
+     "키즈앤하이성장의원",
+     "킹스의원",
+     "피어봄의원"
+    ],
+    "skinEstFromUnclassified": 3.9,
+    "painEstFromUnclassified": 1.0,
+    "painTotal": 7.0,
+    "skinTotal": 13.9,
+    "list": [
+     {
+      "name": "동탄맥스웰의원",
+      "cat": "general",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄바로척의원",
+      "cat": "pain_kw",
+      "distM": 241,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "의료법인 마리아의료재단 동탄마리아의원",
+      "cat": "general",
+      "distM": 241,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "동탄대방튼튼재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 241,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "동탄아이디의원",
+      "cat": "general",
+      "distM": 332,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄헤스티아여성의원",
+      "cat": "general",
+      "distM": 265,
+      "coordSrc": "original"
+     },
+     {
+      "name": "뷰티라운지의원",
+      "cat": "skin_kw",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "오직탄력의원",
+      "cat": "skin_kw",
+      "distM": 110,
+      "coordSrc": "original"
+     },
+     {
+      "name": "피어봄의원",
+      "cat": "general",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "한음한방신경정신과한의원",
+      "cat": "km",
+      "distM": 242,
+      "coordSrc": "original"
+     },
+     {
+      "name": "키즈앤하이성장의원",
+      "cat": "general",
+      "distM": 793,
+      "coordSrc": "original"
+     },
+     {
+      "name": "나노성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 438,
+      "coordSrc": "original"
+     },
+     {
+      "name": "샤인룩스의원",
+      "cat": "general",
+      "distM": 110,
+      "coordSrc": "original"
+     },
+     {
+      "name": "선인장가족한의원",
+      "cat": "km",
+      "distM": 793,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄스노우의원",
+      "cat": "skin_kw",
+      "distM": 793,
+      "coordSrc": "original"
+     },
+     {
+      "name": "리프탑의원",
+      "cat": "general",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희로운한의원",
+      "cat": "km",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "차오름한의원",
+      "cat": "km",
+      "distM": 242,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "뮤즈의원",
+      "cat": "general",
+      "distM": 350,
+      "coordSrc": "original"
+     },
+     {
+      "name": "뷰레스트의원",
+      "cat": "general",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄오라클피부과의원",
+      "cat": "skin_spec",
+      "distM": 110,
+      "coordSrc": "original"
+     },
+     {
+      "name": "잇츠미의원",
+      "cat": "general",
+      "distM": 242,
+      "coordSrc": "original"
+     },
+     {
+      "name": "플랜에이성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 332,
+      "coordSrc": "original"
+     },
+     {
+      "name": "슈링톡스의원",
+      "cat": "skin_kw",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄연세정형외과의원",
+      "cat": "pain_spec",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "레벨업의원",
+      "cat": "general",
+      "distM": 245,
+      "coordSrc": "original"
+     },
+     {
+      "name": "킹스의원",
+      "cat": "general",
+      "distM": 355,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄더행복한의원",
+      "cat": "km",
+      "distM": 241,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "메디피움동탄의원",
+      "cat": "general",
+      "distM": 350,
+      "coordSrc": "original"
+     },
+     {
+      "name": "빌라드스킨피부과의원",
+      "cat": "skin_spec",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "아들딸한의원",
+      "cat": "km",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "바른몸에스한의원",
+      "cat": "km",
+      "distM": 245,
+      "coordSrc": "original"
+     },
+     {
+      "name": "작은마을한의원",
+      "cat": "km",
+      "distM": 725,
+      "coordSrc": "original"
+     },
+     {
+      "name": "산수유한의원",
+      "cat": "km",
+      "distM": 265,
+      "coordSrc": "original"
+     },
+     {
+      "name": "신나는신경외과의원",
+      "cat": "pain_spec",
+      "distM": 265,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄역튼튼척의원",
+      "cat": "pain_kw",
+      "distM": 265,
+      "coordSrc": "original"
+     },
+     {
+      "name": "위대한탄생여성의원",
+      "cat": "general",
+      "distM": 212,
+      "coordSrc": "original"
+     },
+     {
+      "name": "정연한의원",
+      "cat": "km",
+      "distM": 332,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄메디365의원",
+      "cat": "general",
+      "distM": 110,
+      "coordSrc": "original"
+     },
+     {
+      "name": "노블피부과의원",
+      "cat": "skin_spec",
+      "distM": 332,
+      "coordSrc": "original"
+     },
+     {
+      "name": "더메이피부과의원",
+      "cat": "skin_spec",
+      "distM": 265,
+      "coordSrc": "original"
+     },
+     {
+      "name": "연세동의보감한의원",
+      "cat": "km",
+      "distM": 318,
+      "coordSrc": "original"
+     },
+     {
+      "name": "디온여성의원",
+      "cat": "general",
+      "distM": 245,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동탄마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 245,
+      "coordSrc": "original"
+     },
+     {
+      "name": "하늘숲한의원",
+      "cat": "km",
+      "distM": 489,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울연합의원",
+      "cat": "general",
+      "distM": 793,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.0003320902999690414,
+    "supplyPoints": 117,
+    "demandPopInD0": 197466,
+    "gapIndex": 1.222782676157002,
+    "Aper100k": 33.20902999690414
+   },
+   "demo": {
+    "elderly": 4.9,
+    "elderlySrc": "동탄4동(=청계동) 4.9%",
+    "pop3y": null,
+    "pop3yNote": "행정동 개편으로 3년 추이 미제공",
+    "price": 4245,
+    "priceDong": "청계동",
+    "pipeline": 0,
+    "pipelineNote": "확인된 예정 물량 없음",
+    "spendingIndex": 69.9,
+    "growthIndex": 50.0
+   },
+   "factors": {
+    "gap": 1.222782676157002,
+    "gapMult": 1.0306290784024639,
+    "spend": 69.9,
+    "priceMultNon급여": 1.06254,
+    "skinDemandMult": 1.0521166666666666,
+    "elderly": 4.9,
+    "painChurnDelta": 0.027324999999999995,
+    "officeRatio": 0.38005472788081485,
+    "growth": 50.0,
+    "rampSlope": 0.05525
+   },
+   "ahpDefault": 55.5,
+   "ahpParts": {
+    "market": 47.3,
+    "access": 71.0,
+    "physical": 68.0,
+    "cost": 33.6
+   }
+  },
+  {
+   "id": "gwanggyo",
+   "region": "gyeonggi",
+   "name": "수원 광교",
+   "v2": {
+    "survived": 6,
+    "finalCash": 1217.4,
+    "margin": 0.8
+   },
+   "v3": {
+    "survived": 1,
+    "finalCash": -5172.7,
+    "margin": 0.65,
+    "rentRatio": 0.293,
+    "depletionMonth": 22,
+    "cComp": {
+     "pain": 0.084,
+     "fatigue": 0.128,
+     "skin": 0.077
+    }
+   },
+   "competition": {
+    "km": 16,
+    "kmHosp": 0,
+    "painSpec": 7,
+    "painHosp": 1,
+    "painKw": 0,
+    "skinSpec": 5,
+    "skinPlastic": 3,
+    "skinKw": 6,
+    "generalTotal": 15,
+    "generalUnclassified": 9,
+    "hospUnclassified": 0,
+    "imputedCoordCount": 12,
+    "names": {
+     "pain_spec": [
+      "광교삼성H(에이치)정형외과의원",
+      "마리마취통증의학과의원",
+      "서울아산재활의학과의원",
+      "연세광교정형외과의원",
+      "연세본정형외과의원",
+      "이재우마취통증의학과의원",
+      "임신영 재활의학과의원"
+     ],
+     "pain_hosp": [
+      "아주대학교병원"
+     ],
+     "pain_kw": [],
+     "skin_spec": [
+      "광교 갤러리아피부과의원",
+      "광교연세피부과의원",
+      "광교퍼스트피부과의원",
+      "닥터스피부과의원",
+      "더준피부과의원"
+     ],
+     "skin_plastic": [
+      "리성형외과의원",
+      "연세올데이성형외과의원",
+      "이상호성형외과의원"
+     ],
+     "skin_kw": [
+      "광교 닥터에버스의원",
+      "광교밴스의원",
+      "메이퓨어의원 광교점",
+      "뷰티스톤의원",
+      "수원광교 톤즈의원",
+      "유앤아이의원"
+     ],
+     "km_hosp": [],
+     "hosp_unclassified": []
+    },
+    "generalUnclassifiedNames": [
+     "광교 아트너의원",
+     "광교365메디컬의원",
+     "광교굿슬립의원",
+     "내인생봄날의원",
+     "디에스타의원",
+     "리슈어스의원",
+     "미러의원",
+     "유디트의원",
+     "하프의원"
+    ],
+    "skinEstFromUnclassified": 1.9,
+    "painEstFromUnclassified": 0.5,
+    "painTotal": 8.5,
+    "skinTotal": 15.9,
+    "list": [
+     {
+      "name": "팔진재한의원",
+      "cat": "km",
+      "distM": 357,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교 아트너의원",
+      "cat": "general",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "연세올데이성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "당근한의원",
+      "cat": "km",
+      "distM": 847,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교 닥터에버스의원",
+      "cat": "skin_kw",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "임신영 재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 530,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희온한의원",
+      "cat": "km",
+      "distM": 253,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교밴스의원",
+      "cat": "skin_kw",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "이재우마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "터한의원",
+      "cat": "km",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "광교퍼스트피부과의원",
+      "cat": "skin_spec",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "리슈어스의원",
+      "cat": "general",
+      "distM": 530,
+      "coordSrc": "imputed_road"
+     },
+     {
+      "name": "언제나한의원",
+      "cat": "km",
+      "distM": 471,
+      "coordSrc": "original"
+     },
+     {
+      "name": "하프의원",
+      "cat": "general",
+      "distM": 530,
+      "coordSrc": "imputed_road"
+     },
+     {
+      "name": "리성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 768,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교삼성H(에이치)정형외과의원",
+      "cat": "pain_spec",
+      "distM": 475,
+      "coordSrc": "original"
+     },
+     {
+      "name": "수원광교 톤즈의원",
+      "cat": "skin_kw",
+      "distM": 516,
+      "coordSrc": "original"
+     },
+     {
+      "name": "내인생봄날의원",
+      "cat": "general",
+      "distM": 471,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교 갤러리아피부과의원",
+      "cat": "skin_spec",
+      "distM": 475,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교경옥당한의원",
+      "cat": "km",
+      "distM": 561,
+      "coordSrc": "original"
+     },
+     {
+      "name": "메이퓨어의원 광교점",
+      "cat": "skin_kw",
+      "distM": 434,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교서울한의원",
+      "cat": "km",
+      "distM": 361,
+      "coordSrc": "original"
+     },
+     {
+      "name": "진심과정성 한의원",
+      "cat": "km",
+      "distM": 475,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교굿슬립의원",
+      "cat": "general",
+      "distM": 475,
+      "coordSrc": "original"
+     },
+     {
+      "name": "뷰티스톤의원",
+      "cat": "skin_kw",
+      "distM": 768,
+      "coordSrc": "original"
+     },
+     {
+      "name": "연세본정형외과의원",
+      "cat": "pain_spec",
+      "distM": 561,
+      "coordSrc": "original"
+     },
+     {
+      "name": "디에스타의원",
+      "cat": "general",
+      "distM": 475,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교경희올바른한의원",
+      "cat": "km",
+      "distM": 847,
+      "coordSrc": "original"
+     },
+     {
+      "name": "더준피부과의원",
+      "cat": "skin_spec",
+      "distM": 847,
+      "coordSrc": "original"
+     },
+     {
+      "name": "아주사랑한의원",
+      "cat": "km",
+      "distM": 865,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교365메디컬의원",
+      "cat": "general",
+      "distM": 797,
+      "coordSrc": "original"
+     },
+     {
+      "name": "닥터스피부과의원",
+      "cat": "skin_spec",
+      "distM": 561,
+      "coordSrc": "original"
+     },
+     {
+      "name": "마리마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 530,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교 함소아한의원",
+      "cat": "km",
+      "distM": 479,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교더바른한의원",
+      "cat": "km",
+      "distM": 403,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희365늘한의원",
+      "cat": "km",
+      "distM": 559,
+      "coordSrc": "original"
+     },
+     {
+      "name": "유디트의원",
+      "cat": "general",
+      "distM": 403,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교경희한의원",
+      "cat": "km",
+      "distM": 479,
+      "coordSrc": "original"
+     },
+     {
+      "name": "광교연세피부과의원",
+      "cat": "skin_spec",
+      "distM": 479,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울아산재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 253,
+      "coordSrc": "original"
+     },
+     {
+      "name": "유앤아이의원",
+      "cat": "skin_kw",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "미러의원",
+      "cat": "general",
+      "distM": 253,
+      "coordSrc": "original"
+     },
+     {
+      "name": "도원한의원",
+      "cat": "km",
+      "distM": 379,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희자연한의원",
+      "cat": "km",
+      "distM": 391,
+      "coordSrc": "original"
+     },
+     {
+      "name": "연세광교정형외과의원",
+      "cat": "pain_spec",
+      "distM": 379,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "이상호성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 847,
+      "coordSrc": "original"
+     },
+     {
+      "name": "아주대학교병원",
+      "cat": "pain_hosp",
+      "distM": 995,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.00039146601127578107,
+    "supplyPoints": 178,
+    "demandPopInD0": 263903,
+    "gapIndex": 1.0373167887514345,
+    "Aper100k": 39.14660112757811
+   },
+   "demo": {
+    "elderly": 8.2,
+    "elderlySrc": "광교1동 8.2%",
+    "pop3y": 1.5,
+    "price": 4830,
+    "priceDong": "이의동",
+    "pipeline": 0,
+    "pipelineNote": "확인된 예정 물량 없음",
+    "spendingIndex": 75.1,
+    "growthIndex": 54.5
+   },
+   "factors": {
+    "gap": 1.0373167887514345,
+    "gapMult": 1.0055107337954279,
+    "spend": 75.1,
+    "priceMultNon급여": 1.0750199999999999,
+    "skinDemandMult": 1.0625166666666666,
+    "elderly": 8.2,
+    "painChurnDelta": 0.017425,
+    "officeRatio": 0.5196540588693812,
+    "growth": 54.5,
+    "rampSlope": 0.06428500000000001
+   },
+   "ahpDefault": 56.9,
+   "ahpParts": {
+    "market": 44.0,
+    "access": 72.3,
+    "physical": 68.0,
+    "cost": 49.3
+   }
+  },
+  {
+   "id": "misa",
+   "region": "gyeonggi",
+   "name": "하남 미사",
+   "v2": {
+    "survived": 0,
+    "finalCash": -10509.3,
+    "margin": 0.59
+   },
+   "v3": {
+    "survived": 0,
+    "finalCash": -20723.1,
+    "margin": 0.36,
+    "rentRatio": 0.632,
+    "depletionMonth": 10,
+    "cComp": {
+     "pain": 0.041,
+     "fatigue": 0.091,
+     "skin": 0.041
+    }
+   },
+   "competition": {
+    "km": 27,
+    "kmHosp": 2,
+    "painSpec": 10,
+    "painHosp": 1,
+    "painKw": 1,
+    "skinSpec": 5,
+    "skinPlastic": 1,
+    "skinKw": 5,
+    "generalTotal": 25,
+    "generalUnclassified": 19,
+    "hospUnclassified": 0,
+    "imputedCoordCount": 3,
+    "names": {
+     "pain_spec": [
+      "더이음정형외과의원",
+      "미사바른재활의학과의원",
+      "미사연세정형외과의원",
+      "미사일마취통증의학과의원",
+      "미사좋은하루정형외과의원",
+      "미사탑재활의학과의원",
+      "연세다편한마취통증의학과의원",
+      "제로마취통증의학과의원",
+      "화인마취통증의학과의원",
+      "힐링본정형외과의원"
+     ],
+     "pain_hosp": [
+      "미사튼튼병원"
+     ],
+     "pain_kw": [
+      "운동하는의원"
+     ],
+     "skin_spec": [
+      "고운우리피부과의원",
+      "눈꽃피부과의원",
+      "서울미라클피부과의원",
+      "서울홍피부과의원",
+      "클린업피부과의원"
+     ],
+     "skin_plastic": [
+      "성모라인성형외과의원"
+     ],
+     "skin_kw": [
+      "닥터에버스의원 미사점",
+      "리엔장의원",
+      "블리비의원",
+      "유앤아이의원 하남미사점",
+      "톤즈의원 하남미사점"
+     ],
+     "km_hosp": [
+      "강동미사한방병원",
+      "미사경희한방병원"
+     ],
+     "hosp_unclassified": []
+    },
+    "generalUnclassifiedNames": [
+     "365굿닥터의원",
+     "뉴리본의원",
+     "다시봄날의원",
+     "미사드림의원",
+     "미사위대항의원",
+     "미샤인의원",
+     "바른미본의원",
+     "본별의원",
+     "브리즌의원 하남미사",
+     "서울아산바른의원",
+     "서울연합365의원",
+     "성지의원",
+     "셀린의원 하남미사",
+     "이룬의원",
+     "파크뷰의원",
+     "포미엘의원",
+     "포에버의원",
+     "하남예쁨주의쁨의원",
+     "행복쑥쑥의원"
+    ],
+    "skinEstFromUnclassified": 4.1,
+    "painEstFromUnclassified": 1.0,
+    "painTotal": 13.0,
+    "skinTotal": 15.1,
+    "list": [
+     {
+      "name": "본별의원",
+      "cat": "general",
+      "distM": 793,
+      "coordSrc": "imputed_jibun"
+     },
+     {
+      "name": "미사일마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 52,
+      "coordSrc": "original"
+     },
+     {
+      "name": "성지의원",
+      "cat": "general",
+      "distM": 142,
+      "coordSrc": "original"
+     },
+     {
+      "name": "유앤아이의원 하남미사점",
+      "cat": "skin_kw",
+      "distM": 86,
+      "coordSrc": "original"
+     },
+     {
+      "name": "튼튼몸한의원",
+      "cat": "km",
+      "distM": 142,
+      "coordSrc": "original"
+     },
+     {
+      "name": "제로마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 793,
+      "coordSrc": "imputed_jibun"
+     },
+     {
+      "name": "브리즌의원 하남미사",
+      "cat": "general",
+      "distM": 301,
+      "coordSrc": "original"
+     },
+     {
+      "name": "운동하는의원",
+      "cat": "pain_kw",
+      "distM": 395,
+      "coordSrc": "original"
+     },
+     {
+      "name": "닥터에버스의원 미사점",
+      "cat": "skin_kw",
+      "distM": 113,
+      "coordSrc": "original"
+     },
+     {
+      "name": "365굿닥터의원",
+      "cat": "general",
+      "distM": 138,
+      "coordSrc": "original"
+     },
+     {
+      "name": "블리비의원",
+      "cat": "skin_kw",
+      "distM": 142,
+      "coordSrc": "original"
+     },
+     {
+      "name": "포미엘의원",
+      "cat": "general",
+      "distM": 440,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울연합365의원",
+      "cat": "general",
+      "distM": 777,
+      "coordSrc": "original"
+     },
+     {
+      "name": "톤즈의원 하남미사점",
+      "cat": "skin_kw",
+      "distM": 210,
+      "coordSrc": "original"
+     },
+     {
+      "name": "하남예쁨주의쁨의원",
+      "cat": "general",
+      "distM": 142,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사좋은하루정형외과의원",
+      "cat": "pain_spec",
+      "distM": 138,
+      "coordSrc": "original"
+     },
+     {
+      "name": "터한의원",
+      "cat": "km",
+      "distM": 138,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희만세한의원",
+      "cat": "km",
+      "distM": 219,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사연세정형외과의원",
+      "cat": "pain_spec",
+      "distM": 92,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희정담한의원",
+      "cat": "km",
+      "distM": 862,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사제일한의원",
+      "cat": "km",
+      "distM": 113,
+      "coordSrc": "original"
+     },
+     {
+      "name": "행복쑥쑥의원",
+      "cat": "general",
+      "distM": 818,
+      "coordSrc": "original"
+     },
+     {
+      "name": "성모라인성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 138,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사바른선한의원",
+      "cat": "km",
+      "distM": 978,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사위대항의원",
+      "cat": "general",
+      "distM": 161,
+      "coordSrc": "original"
+     },
+     {
+      "name": "뉴리본의원",
+      "cat": "general",
+      "distM": 92,
+      "coordSrc": "original"
+     },
+     {
+      "name": "포에버의원",
+      "cat": "general",
+      "distM": 138,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사척한의원",
+      "cat": "km",
+      "distM": 970,
+      "coordSrc": "original"
+     },
+     {
+      "name": "셀린의원 하남미사",
+      "cat": "general",
+      "distM": 113,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미강경희한의원",
+      "cat": "km",
+      "distM": 814,
+      "coordSrc": "original"
+     },
+     {
+      "name": "온재한의원",
+      "cat": "km",
+      "distM": 86,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사정성한의원",
+      "cat": "km",
+      "distM": 945,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미샤인의원",
+      "cat": "general",
+      "distM": 244,
+      "coordSrc": "original"
+     },
+     {
+      "name": "다시봄날의원",
+      "cat": "general",
+      "distM": 113,
+      "coordSrc": "original"
+     },
+     {
+      "name": "리엔장의원",
+      "cat": "skin_kw",
+      "distM": 142,
+      "coordSrc": "original"
+     },
+     {
+      "name": "고운우리피부과의원",
+      "cat": "skin_spec",
+      "distM": 890,
+      "coordSrc": "original"
+     },
+     {
+      "name": "365상쾌한의원",
+      "cat": "km",
+      "distM": 142,
+      "coordSrc": "original"
+     },
+     {
+      "name": "어반한의원",
+      "cat": "km",
+      "distM": 188,
+      "coordSrc": "original"
+     },
+     {
+      "name": "힐링본정형외과의원",
+      "cat": "pain_spec",
+      "distM": 142,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사한의원",
+      "cat": "km",
+      "distM": 320,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사탑재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 113,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울미라클피부과의원",
+      "cat": "skin_spec",
+      "distM": 86,
+      "coordSrc": "original"
+     },
+     {
+      "name": "바른미본의원",
+      "cat": "general",
+      "distM": 990,
+      "coordSrc": "original"
+     },
+     {
+      "name": "이룬의원",
+      "cat": "general",
+      "distM": 134,
+      "coordSrc": "original"
+     },
+     {
+      "name": "더이음정형외과의원",
+      "cat": "pain_spec",
+      "distM": 471,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사바른재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 219,
+      "coordSrc": "original"
+     },
+     {
+      "name": "은율한의원",
+      "cat": "km",
+      "distM": 833,
+      "coordSrc": "original"
+     },
+     {
+      "name": "연세다편한마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 234,
+      "coordSrc": "original"
+     },
+     {
+      "name": "함소아한의원",
+      "cat": "km",
+      "distM": 396,
+      "coordSrc": "original"
+     },
+     {
+      "name": "약손부부한의원",
+      "cat": "km",
+      "distM": 382,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울홍피부과의원",
+      "cat": "skin_spec",
+      "distM": 234,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희미르애한의원",
+      "cat": "km",
+      "distM": 234,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울아산바른의원",
+      "cat": "general",
+      "distM": 530,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사드림의원",
+      "cat": "general",
+      "distM": 184,
+      "coordSrc": "original"
+     },
+     {
+      "name": "하윤수한의원",
+      "cat": "km",
+      "distM": 418,
+      "coordSrc": "original"
+     },
+     {
+      "name": "코끼리한의원",
+      "cat": "km",
+      "distM": 134,
+      "coordSrc": "original"
+     },
+     {
+      "name": "눈꽃피부과의원",
+      "cat": "skin_spec",
+      "distM": 382,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희박소정한의원",
+      "cat": "km",
+      "distM": 382,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희양지한의원",
+      "cat": "km",
+      "distM": 675,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사지산한의원",
+      "cat": "km",
+      "distM": 981,
+      "coordSrc": "original"
+     },
+     {
+      "name": "장태수한의원",
+      "cat": "km",
+      "distM": 184,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사애한의원",
+      "cat": "km",
+      "distM": 492,
+      "coordSrc": "original"
+     },
+     {
+      "name": "영담한의원",
+      "cat": "km",
+      "distM": 113,
+      "coordSrc": "original"
+     },
+     {
+      "name": "하남미사리아한의원",
+      "cat": "km",
+      "distM": 970,
+      "coordSrc": "original"
+     },
+     {
+      "name": "화인마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 997,
+      "coordSrc": "original"
+     },
+     {
+      "name": "아이누리한의원",
+      "cat": "km",
+      "distM": 138,
+      "coordSrc": "original"
+     },
+     {
+      "name": "파크뷰의원",
+      "cat": "general",
+      "distM": 970,
+      "coordSrc": "original"
+     },
+     {
+      "name": "클린업피부과의원",
+      "cat": "skin_spec",
+      "distM": 138,
+      "coordSrc": "original"
+     },
+     {
+      "name": "강동미사한방병원",
+      "cat": "km_hosp",
+      "distM": 247,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사경희한방병원",
+      "cat": "km_hosp",
+      "distM": 210,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미사튼튼병원",
+      "cat": "pain_hosp",
+      "distM": 184,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.000420682520168071,
+    "supplyPoints": 145,
+    "demandPopInD0": 242721,
+    "gapIndex": 0.9652748717956984,
+    "Aper100k": 42.0682520168071
+   },
+   "demo": {
+    "elderly": 11.5,
+    "elderlySrc": "미사1동 11.5%",
+    "pop3y": 0.7,
+    "price": 5061,
+    "priceDong": "망월동",
+    "pipeline": 0,
+    "pipelineNote": "하남교산은 미사 생활권 밖이라 제외",
+    "spendingIndex": 77.0,
+    "growthIndex": 52.1
+   },
+   "factors": {
+    "gap": 0.9652748717956984,
+    "gapMult": 0.9947126708470437,
+    "spend": 77.0,
+    "priceMultNon급여": 1.07958,
+    "skinDemandMult": 1.0663166666666666,
+    "elderly": 11.5,
+    "painChurnDelta": 0.007524999999999999,
+    "officeRatio": 0.2582311168495804,
+    "growth": 52.1,
+    "rampSlope": 0.05804500000000001
+   },
+   "ahpDefault": 49.6,
+   "ahpParts": {
+    "market": 41.8,
+    "access": 75.7,
+    "physical": 68.0,
+    "cost": 0
+   }
+  },
+  {
+   "id": "pangyo",
+   "region": "gyeonggi",
+   "name": "성남 판교",
+   "v2": {
+    "survived": 0,
+    "finalCash": -15133.9,
+    "margin": 0.56
+   },
+   "v3": {
+    "survived": 0,
+    "finalCash": -18424.1,
+    "margin": 0.49,
+    "rentRatio": 0.523,
+    "depletionMonth": 8,
+    "cComp": {
+     "pain": 0.077,
+     "fatigue": 0.107,
+     "skin": 0.074
+    }
+   },
+   "competition": {
+    "km": 16,
+    "kmHosp": 0,
+    "painSpec": 10,
+    "painHosp": 0,
+    "painKw": 0,
+    "skinSpec": 6,
+    "skinPlastic": 1,
+    "skinKw": 1,
+    "generalTotal": 14,
+    "generalUnclassified": 13,
+    "hospUnclassified": 1,
+    "imputedCoordCount": 0,
+    "names": {
+     "pain_spec": [
+      "서울강정형외과의원",
+      "티케이정형외과의원",
+      "판교바른신경외과의원",
+      "판교봉정형외과의원",
+      "판교새로튼튼재활의학과의원",
+      "판교연세힐정형외과의원",
+      "판교우리재활의학과의원",
+      "판교정형외과의원",
+      "판교퍼스트정형외과의원",
+      "화인마취통증의학과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [],
+     "skin_spec": [
+      "리더스피부과의원",
+      "삼성맑은피부과의원",
+      "서울미피부과의원",
+      "유앤아이피부과의원",
+      "판교연세피부과의원",
+      "힐하우스 피부과의원"
+     ],
+     "skin_plastic": [
+      "리앤업성형외과의원"
+     ],
+     "skin_kw": [
+      "밴스의원"
+     ],
+     "km_hosp": [],
+     "hosp_unclassified": [
+      "사랑의병원"
+     ]
+    },
+    "generalUnclassifiedNames": [
+     "김세영서울성장의원",
+     "루이의원",
+     "리오르의원",
+     "메디피움의원",
+     "메이린의원",
+     "소호의원",
+     "온봄여성의원",
+     "올린의원",
+     "지앤이알파돔메디컬센터 의원",
+     "판교 예스의원",
+     "판교365의원",
+     "판교리에쎈의원",
+     "행복한가정의원"
+    ],
+    "skinEstFromUnclassified": 2.8,
+    "painEstFromUnclassified": 0.7,
+    "painTotal": 10.7,
+    "skinTotal": 10.8,
+    "list": [
+     {
+      "name": "메이린의원",
+      "cat": "general",
+      "distM": 237,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교퍼스트정형외과의원",
+      "cat": "pain_spec",
+      "distM": 754,
+      "coordSrc": "original"
+     },
+     {
+      "name": "김세영서울성장의원",
+      "cat": "general",
+      "distM": 811,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교새로튼튼재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 189,
+      "coordSrc": "original"
+     },
+     {
+      "name": "본라인한의원",
+      "cat": "km",
+      "distM": 839,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교봉정형외과의원",
+      "cat": "pain_spec",
+      "distM": 754,
+      "coordSrc": "original"
+     },
+     {
+      "name": "리오르의원",
+      "cat": "general",
+      "distM": 272,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교365의원",
+      "cat": "general",
+      "distM": 265,
+      "coordSrc": "original"
+     },
+     {
+      "name": "힐하우스 피부과의원",
+      "cat": "skin_spec",
+      "distM": 111,
+      "coordSrc": "original"
+     },
+     {
+      "name": "지앤이알파돔메디컬센터 의원",
+      "cat": "general",
+      "distM": 111,
+      "coordSrc": "original"
+     },
+     {
+      "name": "온봄여성의원",
+      "cat": "general",
+      "distM": 111,
+      "coordSrc": "original"
+     },
+     {
+      "name": "컬러나인한의원",
+      "cat": "km",
+      "distM": 111,
+      "coordSrc": "original"
+     },
+     {
+      "name": "유한의원",
+      "cat": "km",
+      "distM": 198,
+      "coordSrc": "original"
+     },
+     {
+      "name": "밴스의원",
+      "cat": "skin_kw",
+      "distM": 106,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교리에쎈의원",
+      "cat": "general",
+      "distM": 754,
+      "coordSrc": "original"
+     },
+     {
+      "name": "올린의원",
+      "cat": "general",
+      "distM": 789,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울강정형외과의원",
+      "cat": "pain_spec",
+      "distM": 106,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교정형외과의원",
+      "cat": "pain_spec",
+      "distM": 725,
+      "coordSrc": "original"
+     },
+     {
+      "name": "리더스피부과의원",
+      "cat": "skin_spec",
+      "distM": 101,
+      "coordSrc": "original"
+     },
+     {
+      "name": "소호의원",
+      "cat": "general",
+      "distM": 231,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교연세힐정형외과의원",
+      "cat": "pain_spec",
+      "distM": 198,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교우리재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 754,
+      "coordSrc": "original"
+     },
+     {
+      "name": "형주한의원",
+      "cat": "km",
+      "distM": 231,
+      "coordSrc": "original"
+     },
+     {
+      "name": "삼성맑은피부과의원",
+      "cat": "skin_spec",
+      "distM": 198,
+      "coordSrc": "original"
+     },
+     {
+      "name": "티케이정형외과의원",
+      "cat": "pain_spec",
+      "distM": 789,
+      "coordSrc": "original"
+     },
+     {
+      "name": "은혜한의원",
+      "cat": "km",
+      "distM": 231,
+      "coordSrc": "original"
+     },
+     {
+      "name": "리앤업성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 310,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교청구경희한의원",
+      "cat": "km",
+      "distM": 189,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교바른신경외과의원",
+      "cat": "pain_spec",
+      "distM": 111,
+      "coordSrc": "original"
+     },
+     {
+      "name": "선현주한의원",
+      "cat": "km",
+      "distM": 791,
+      "coordSrc": "original"
+     },
+     {
+      "name": "화인마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 310,
+      "coordSrc": "original"
+     },
+     {
+      "name": "바른선경희한의원",
+      "cat": "km",
+      "distM": 725,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교경희한의원",
+      "cat": "km",
+      "distM": 330,
+      "coordSrc": "original"
+     },
+     {
+      "name": "메디피움의원",
+      "cat": "general",
+      "distM": 373,
+      "coordSrc": "original"
+     },
+     {
+      "name": "자인한의원",
+      "cat": "km",
+      "distM": 198,
+      "coordSrc": "original"
+     },
+     {
+      "name": "루이의원",
+      "cat": "general",
+      "distM": 902,
+      "coordSrc": "original"
+     },
+     {
+      "name": "행복한가정의원",
+      "cat": "general",
+      "distM": 790,
+      "coordSrc": "original"
+     },
+     {
+      "name": "소예한의원",
+      "cat": "km",
+      "distM": 811,
+      "coordSrc": "original"
+     },
+     {
+      "name": "율한의원",
+      "cat": "km",
+      "distM": 754,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교 예스의원",
+      "cat": "general",
+      "distM": 754,
+      "coordSrc": "original"
+     },
+     {
+      "name": "판교연세피부과의원",
+      "cat": "skin_spec",
+      "distM": 790,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희럭스한의원",
+      "cat": "km",
+      "distM": 189,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서울미피부과의원",
+      "cat": "skin_spec",
+      "distM": 189,
+      "coordSrc": "original"
+     },
+     {
+      "name": "에이치에스한의원",
+      "cat": "km",
+      "distM": 756,
+      "coordSrc": "original"
+     },
+     {
+      "name": "유앤아이피부과의원",
+      "cat": "skin_spec",
+      "distM": 303,
+      "coordSrc": "original"
+     },
+     {
+      "name": "도제한의원",
+      "cat": "km",
+      "distM": 791,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희바른한의원",
+      "cat": "km",
+      "distM": 790,
+      "coordSrc": "original"
+     },
+     {
+      "name": "사랑의병원",
+      "cat": "hosp_unclassified",
+      "distM": 310,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.0005449227822342546,
+    "supplyPoints": 259,
+    "demandPopInD0": 273777,
+    "gapIndex": 0.7451959781475249,
+    "Aper100k": 54.49227822342546
+   },
+   "demo": {
+    "elderly": 14.6,
+    "elderlySrc": "삼평동 14.6%",
+    "pop3y": -2.7,
+    "price": 8879,
+    "priceDong": "삼평동",
+    "pipeline": 0,
+    "pipelineNote": "대장동 입주 완료, 추가 예정 물량 미확인",
+    "spendingIndex": 100.0,
+    "growthIndex": 41.9
+   },
+   "factors": {
+    "gap": 0.7451959781475249,
+    "gapMult": 0.9568427605328652,
+    "spend": 100.0,
+    "priceMultNon급여": 1.12,
+    "skinDemandMult": 1.1,
+    "elderly": 14.6,
+    "painChurnDelta": -0.001775,
+    "officeRatio": 3.5762029221474783,
+    "growth": 41.9,
+    "rampSlope": 0.05525
+   },
+   "ahpDefault": 48.3,
+   "ahpParts": {
+    "market": 39.8,
+    "access": 73.9,
+    "physical": 68.0,
+    "cost": 0
+   }
+  },
+  {
+   "id": "dangye",
+   "region": "wonju",
+   "name": "원주 단계동",
+   "v2": {
+    "survived": 20,
+    "finalCash": 14971.4,
+    "margin": 1.1
+   },
+   "v3": {
+    "survived": 19,
+    "finalCash": 9423.3,
+    "margin": 0.9,
+    "rentRatio": 0.108,
+    "depletionMonth": null,
+    "cComp": {
+     "pain": 0.148,
+     "fatigue": 0.173,
+     "skin": 0.155
+    }
+   },
+   "competition": {
+    "km": 10,
+    "kmHosp": 0,
+    "painSpec": 4,
+    "painHosp": 0,
+    "painKw": 1,
+    "skinSpec": 0,
+    "skinPlastic": 2,
+    "skinKw": 1,
+    "generalTotal": 10,
+    "generalUnclassified": 8,
+    "hospUnclassified": 1,
+    "imputedCoordCount": 0,
+    "names": {
+     "pain_spec": [
+      "아나파마취통증의학과의원",
+      "위즈팍서울정형외과의원",
+      "임연웅신경외과의원",
+      "탑정형외과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [
+      "김진수프롤로의원"
+     ],
+     "skin_spec": [],
+     "skin_plastic": [
+      "박현민성형외과의원",
+      "우리들성형외과의원"
+     ],
+     "skin_kw": [
+      "톡스앤필의원 원주점"
+     ],
+     "km_hosp": [],
+     "hosp_unclassified": [
+      "센트럴병원"
+     ]
+    },
+    "generalUnclassifiedNames": [
+     "고은의원",
+     "미드림의원",
+     "셀레스의원",
+     "오렌지가정의원",
+     "원더스의원",
+     "원주교도소부속의원",
+     "편하지의원",
+     "푸른솔의원"
+    ],
+    "skinEstFromUnclassified": 1.7,
+    "painEstFromUnclassified": 0.4,
+    "painTotal": 5.4,
+    "skinTotal": 4.7,
+    "list": [
+     {
+      "name": "임연웅신경외과의원",
+      "cat": "pain_spec",
+      "distM": 894,
+      "coordSrc": "original"
+     },
+     {
+      "name": "숲한의원",
+      "cat": "km",
+      "distM": 823,
+      "coordSrc": "original"
+     },
+     {
+      "name": "탑정형외과의원",
+      "cat": "pain_spec",
+      "distM": 320,
+      "coordSrc": "original"
+     },
+     {
+      "name": "원주약선당한의원",
+      "cat": "km",
+      "distM": 920,
+      "coordSrc": "original"
+     },
+     {
+      "name": "톡스앤필의원 원주점",
+      "cat": "skin_kw",
+      "distM": 227,
+      "coordSrc": "original"
+     },
+     {
+      "name": "원더스의원",
+      "cat": "general",
+      "distM": 219,
+      "coordSrc": "original"
+     },
+     {
+      "name": "김진수프롤로의원",
+      "cat": "pain_kw",
+      "distM": 211,
+      "coordSrc": "original"
+     },
+     {
+      "name": "편하지의원",
+      "cat": "general",
+      "distM": 918,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희나무한의원",
+      "cat": "km",
+      "distM": 852,
+      "coordSrc": "original"
+     },
+     {
+      "name": "박현민성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 262,
+      "coordSrc": "original"
+     },
+     {
+      "name": "기린한의원",
+      "cat": "km",
+      "distM": 32,
+      "coordSrc": "original"
+     },
+     {
+      "name": "열린문한의원",
+      "cat": "km",
+      "distM": 193,
+      "coordSrc": "original"
+     },
+     {
+      "name": "사랑손한의원",
+      "cat": "km",
+      "distM": 938,
+      "coordSrc": "original"
+     },
+     {
+      "name": "셀레스의원",
+      "cat": "general",
+      "distM": 216,
+      "coordSrc": "original"
+     },
+     {
+      "name": "고은의원",
+      "cat": "general",
+      "distM": 309,
+      "coordSrc": "original"
+     },
+     {
+      "name": "오렌지가정의원",
+      "cat": "general",
+      "distM": 321,
+      "coordSrc": "original"
+     },
+     {
+      "name": "위즈팍서울정형외과의원",
+      "cat": "pain_spec",
+      "distM": 216,
+      "coordSrc": "original"
+     },
+     {
+      "name": "다다함한방내과한의원",
+      "cat": "km",
+      "distM": 978,
+      "coordSrc": "original"
+     },
+     {
+      "name": "아나파마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 225,
+      "coordSrc": "original"
+     },
+     {
+      "name": "당청운한의원",
+      "cat": "km",
+      "distM": 954,
+      "coordSrc": "original"
+     },
+     {
+      "name": "푸른솔의원",
+      "cat": "general",
+      "distM": 217,
+      "coordSrc": "original"
+     },
+     {
+      "name": "우리들성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 205,
+      "coordSrc": "original"
+     },
+     {
+      "name": "원주교도소부속의원",
+      "cat": "general",
+      "distM": 657,
+      "coordSrc": "original"
+     },
+     {
+      "name": "미드림의원",
+      "cat": "general",
+      "distM": 167,
+      "coordSrc": "original"
+     },
+     {
+      "name": "만나한의원",
+      "cat": "km",
+      "distM": 927,
+      "coordSrc": "original"
+     },
+     {
+      "name": "혜민한의원",
+      "cat": "km",
+      "distM": 841,
+      "coordSrc": "original"
+     },
+     {
+      "name": "센트럴병원",
+      "cat": "hosp_unclassified",
+      "distM": 776,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.0005276473948739121,
+    "supplyPoints": 133,
+    "demandPopInD0": 177257,
+    "gapIndex": 0.7695939933882598,
+    "Aper100k": 52.76473948739121
+   },
+   "demo": {
+    "elderly": 21.4,
+    "elderlySrc": "단계동 21.4%",
+    "pop3y": -7.5,
+    "price": 793,
+    "priceDong": "단계동",
+    "pipeline": 0,
+    "pipelineNote": "원주역세권 물량은 단계동 생활권 인접하나 위치 불명확해 제외",
+    "spendingIndex": 1.4,
+    "growthIndex": 27.5
+   },
+   "factors": {
+    "gap": 0.7695939933882598,
+    "gapMult": 0.9614777764119768,
+    "spend": 1.4,
+    "priceMultNon급여": 0.9,
+    "skinDemandMult": 0.92,
+    "elderly": 21.4,
+    "painChurnDelta": -0.022174999999999997,
+    "officeRatio": 0.24884192795069102,
+    "growth": 27.5,
+    "rampSlope": 0.05525
+   },
+   "ahpDefault": 50.4,
+   "ahpParts": {
+    "market": 8.1,
+    "access": 76.7,
+    "physical": 68.0,
+    "cost": 93.3
+   }
+  },
+  {
+   "id": "jijeong",
+   "region": "wonju",
+   "name": "원주 기업도시",
+   "v2": {
+    "survived": 20,
+    "finalCash": 10304.3,
+    "margin": 0.93
+   },
+   "v3": {
+    "survived": 20,
+    "finalCash": 14430.5,
+    "margin": 1.06,
+    "rentRatio": 0.087,
+    "depletionMonth": null,
+    "cComp": {
+     "pain": 0.25,
+     "fatigue": 0.258,
+     "skin": 0.282
+    }
+   },
+   "competition": {
+    "km": 3,
+    "kmHosp": 1,
+    "painSpec": 2,
+    "painHosp": 0,
+    "painKw": 0,
+    "skinSpec": 0,
+    "skinPlastic": 0,
+    "skinKw": 0,
+    "generalTotal": 2,
+    "generalUnclassified": 2,
+    "hospUnclassified": 0,
+    "imputedCoordCount": 0,
+    "names": {
+     "pain_spec": [
+      "마디세움 정형외과의원",
+      "연세준재활의학과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [],
+     "skin_spec": [],
+     "skin_plastic": [],
+     "skin_kw": [],
+     "km_hosp": [
+      "신원주한방병원"
+     ],
+     "hosp_unclassified": []
+    },
+    "generalUnclassifiedNames": [
+     "피어라의원",
+     "화인가정의원"
+    ],
+    "skinEstFromUnclassified": 0.4,
+    "painEstFromUnclassified": 0.1,
+    "painTotal": 2.1,
+    "skinTotal": 0.4,
+    "list": [
+     {
+      "name": "연세준재활의학과의원",
+      "cat": "pain_spec",
+      "distM": 174,
+      "coordSrc": "original"
+     },
+     {
+      "name": "마디세움 정형외과의원",
+      "cat": "pain_spec",
+      "distM": 796,
+      "coordSrc": "original"
+     },
+     {
+      "name": "이득수한의원",
+      "cat": "km",
+      "distM": 174,
+      "coordSrc": "original"
+     },
+     {
+      "name": "피어라의원",
+      "cat": "general",
+      "distM": 584,
+      "coordSrc": "original"
+     },
+     {
+      "name": "대세한의원",
+      "cat": "km",
+      "distM": 812,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희다인한의원",
+      "cat": "km",
+      "distM": 812,
+      "coordSrc": "original"
+     },
+     {
+      "name": "화인가정의원",
+      "cat": "general",
+      "distM": 796,
+      "coordSrc": "original"
+     },
+     {
+      "name": "신원주한방병원",
+      "cat": "km_hosp",
+      "distM": 432,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.00017756033623072477,
+    "supplyPoints": 9,
+    "demandPopInD0": 33228,
+    "gapIndex": 2.2869649514194803,
+    "Aper100k": 17.756033623072476
+   },
+   "demo": {
+    "elderly": 10.7,
+    "elderlySrc": "지정면 10.7%",
+    "pop3y": 11.4,
+    "price": 1207,
+    "priceDong": "지정면 가곡리",
+    "pipeline": 0,
+    "pipelineNote": "확인된 예정 물량 없음",
+    "spendingIndex": 18.5,
+    "growthIndex": 84.2
+   },
+   "factors": {
+    "gap": 2.2869649514194803,
+    "gapMult": 1.12,
+    "spend": 18.5,
+    "priceMultNon급여": 0.93918,
+    "skinDemandMult": 0.9493166666666667,
+    "elderly": 10.7,
+    "painChurnDelta": 0.009925,
+    "officeRatio": 0.18160355942976483,
+    "growth": 84.2,
+    "rampSlope": 0.07475
+   },
+   "ahpDefault": 74.1,
+   "ahpParts": {
+    "market": 72.0,
+    "access": 67.9,
+    "physical": 68.0,
+    "cost": 98.3
+   }
+  },
+  {
+   "id": "bangok",
+   "region": "wonju",
+   "name": "원주 혁신도시",
+   "v2": {
+    "survived": 20,
+    "finalCash": 12040.0,
+    "margin": 1.0
+   },
+   "v3": {
+    "survived": 20,
+    "finalCash": 11864.4,
+    "margin": 1.0,
+    "rentRatio": 0.111,
+    "depletionMonth": null,
+    "cComp": {
+     "pain": 0.179,
+     "fatigue": 0.184,
+     "skin": 0.188
+    }
+   },
+   "competition": {
+    "km": 5,
+    "kmHosp": 1,
+    "painSpec": 1,
+    "painHosp": 0,
+    "painKw": 1,
+    "skinSpec": 0,
+    "skinPlastic": 0,
+    "skinKw": 1,
+    "generalTotal": 5,
+    "generalUnclassified": 3,
+    "hospUnclassified": 1,
+    "imputedCoordCount": 1,
+    "names": {
+     "pain_spec": [
+      "죠훈신경외과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [
+      "진제통의원"
+     ],
+     "skin_spec": [],
+     "skin_plastic": [],
+     "skin_kw": [
+      "삼성서울리프앤톡스의원"
+     ],
+     "km_hosp": [
+      "강남한방병원"
+     ],
+     "hosp_unclassified": [
+      "의료법인삼산의료재단 삼산병원"
+     ]
+    },
+    "generalUnclassifiedNames": [
+     "365굿모닝메디컬의원",
+     "연세라움의원",
+     "희망찬여성의원"
+    ],
+    "skinEstFromUnclassified": 0.6,
+    "painEstFromUnclassified": 0.2,
+    "painTotal": 2.2,
+    "skinTotal": 1.6,
+    "list": [
+     {
+      "name": "365굿모닝메디컬의원",
+      "cat": "general",
+      "distM": 358,
+      "coordSrc": "original"
+     },
+     {
+      "name": "연세라움의원",
+      "cat": "general",
+      "distM": 355,
+      "coordSrc": "original"
+     },
+     {
+      "name": "희망찬여성의원",
+      "cat": "general",
+      "distM": 311,
+      "coordSrc": "original"
+     },
+     {
+      "name": "차림한의원",
+      "cat": "km",
+      "distM": 646,
+      "coordSrc": "original"
+     },
+     {
+      "name": "진제통의원",
+      "cat": "pain_kw",
+      "distM": 225,
+      "coordSrc": "original"
+     },
+     {
+      "name": "진제통한의원",
+      "cat": "km",
+      "distM": 225,
+      "coordSrc": "original"
+     },
+     {
+      "name": "삼성서울리프앤톡스의원",
+      "cat": "skin_kw",
+      "distM": 360,
+      "coordSrc": "original"
+     },
+     {
+      "name": "모두올한의원",
+      "cat": "km",
+      "distM": 360,
+      "coordSrc": "original"
+     },
+     {
+      "name": "죠훈신경외과의원",
+      "cat": "pain_spec",
+      "distM": 234,
+      "coordSrc": "original"
+     },
+     {
+      "name": "해담한의원",
+      "cat": "km",
+      "distM": 358,
+      "coordSrc": "original"
+     },
+     {
+      "name": "맥한의원",
+      "cat": "km",
+      "distM": 360,
+      "coordSrc": "original"
+     },
+     {
+      "name": "강남한방병원",
+      "cat": "km_hosp",
+      "distM": 485,
+      "coordSrc": "original"
+     },
+     {
+      "name": "의료법인삼산의료재단 삼산병원",
+      "cat": "hosp_unclassified",
+      "distM": 273,
+      "coordSrc": "imputed_dong_centroid"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.0002919981534012214,
+    "supplyPoints": 69,
+    "demandPopInD0": 122338,
+    "gapIndex": 1.3906740881472557,
+    "Aper100k": 29.19981534012214
+   },
+   "demo": {
+    "elderly": 10.5,
+    "elderlySrc": "반곡관설동 10.5%",
+    "pop3y": 13.2,
+    "price": 1220,
+    "priceDong": "반곡동",
+    "pipeline": 0,
+    "pipelineNote": "원주 롯데캐슬 시그니처 922세대는 2025.12 입주 완료(3년 증가 +13.2%에 반영)",
+    "spendingIndex": 19.0,
+    "growthIndex": 89.6
+   },
+   "factors": {
+    "gap": 1.3906740881472557,
+    "gapMult": 1.0507122712506527,
+    "spend": 19.0,
+    "priceMultNon급여": 0.94038,
+    "skinDemandMult": 0.9503166666666667,
+    "elderly": 10.5,
+    "painChurnDelta": 0.010524999999999998,
+    "officeRatio": 0.13463304902052675,
+    "growth": 89.6,
+    "rampSlope": 0.07475
+   },
+   "ahpDefault": 62.6,
+   "ahpParts": {
+    "market": 45.2,
+    "access": 68.2,
+    "physical": 68.0,
+    "cost": 92.6
+   }
+  },
+  {
+   "id": "usan",
+   "region": "wonju",
+   "name": "원주 우산동",
+   "v2": {
+    "survived": 14,
+    "finalCash": 3405.0,
+    "margin": 0.72
+   },
+   "v3": {
+    "survived": 20,
+    "finalCash": 14972.0,
+    "margin": 1.04,
+    "rentRatio": 0.066,
+    "depletionMonth": null,
+    "cComp": {
+     "pain": 0.423,
+     "fatigue": 0.318,
+     "skin": 0.436
+    }
+   },
+   "competition": {
+    "km": 1,
+    "kmHosp": 1,
+    "painSpec": 1,
+    "painHosp": 0,
+    "painKw": 0,
+    "skinSpec": 0,
+    "skinPlastic": 0,
+    "skinKw": 0,
+    "generalTotal": 3,
+    "generalUnclassified": 3,
+    "hospUnclassified": 1,
+    "imputedCoordCount": 1,
+    "names": {
+     "pain_spec": [
+      "미소마취통증의학과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [],
+     "skin_spec": [],
+     "skin_plastic": [],
+     "skin_kw": [],
+     "km_hosp": [
+      "상지대학교부속 한방병원"
+     ],
+     "hosp_unclassified": [
+      "현대중앙병원"
+     ]
+    },
+    "generalUnclassifiedNames": [
+     "영광의원",
+     "원의원",
+     "학교법인상지학원부설상지푸른의원"
+    ],
+    "skinEstFromUnclassified": 0.6,
+    "painEstFromUnclassified": 0.2,
+    "painTotal": 1.2,
+    "skinTotal": 0.6,
+    "list": [
+     {
+      "name": "미소마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 857,
+      "coordSrc": "imputed_dong_centroid"
+     },
+     {
+      "name": "수연한의원",
+      "cat": "km",
+      "distM": 735,
+      "coordSrc": "original"
+     },
+     {
+      "name": "영광의원",
+      "cat": "general",
+      "distM": 871,
+      "coordSrc": "original"
+     },
+     {
+      "name": "원의원",
+      "cat": "general",
+      "distM": 697,
+      "coordSrc": "original"
+     },
+     {
+      "name": "학교법인상지학원부설상지푸른의원",
+      "cat": "general",
+      "distM": 579,
+      "coordSrc": "original"
+     },
+     {
+      "name": "현대중앙병원",
+      "cat": "hosp_unclassified",
+      "distM": 908,
+      "coordSrc": "original"
+     },
+     {
+      "name": "상지대학교부속 한방병원",
+      "cat": "km_hosp",
+      "distM": 579,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.0002148522378574905,
+    "supplyPoints": 65,
+    "demandPopInD0": 89007,
+    "gapIndex": 1.890016458619674,
+    "Aper100k": 21.48522378574905
+   },
+   "demo": {
+    "elderly": 22.4,
+    "elderlySrc": "우산동 22.4%",
+    "pop3y": -3.9,
+    "price": 883,
+    "priceDong": "우산동",
+    "pipeline": 0,
+    "pipelineNote": "확인된 예정 물량 없음",
+    "spendingIndex": 5.8,
+    "growthIndex": 38.3
+   },
+   "factors": {
+    "gap": 1.890016458619674,
+    "gapMult": 1.1001954332283344,
+    "spend": 5.8,
+    "priceMultNon급여": 0.9087,
+    "skinDemandMult": 0.9239166666666667,
+    "elderly": 22.4,
+    "painChurnDelta": -0.025174999999999996,
+    "officeRatio": 0.35019455252918286,
+    "growth": 38.3,
+    "rampSlope": 0.05525
+   },
+   "ahpDefault": 63.7,
+   "ahpParts": {
+    "market": 46.6,
+    "access": 66.1,
+    "physical": 68.0,
+    "cost": 100
+   }
+  },
+  {
+   "id": "dangu",
+   "region": "wonju",
+   "name": "원주 단구동",
+   "v2": {
+    "survived": 11,
+    "finalCash": 1979.7,
+    "margin": 0.7
+   },
+   "v3": {
+    "survived": 1,
+    "finalCash": -3275.6,
+    "margin": 0.53,
+    "rentRatio": 0.166,
+    "depletionMonth": 28,
+    "cComp": {
+     "pain": 0.097,
+     "fatigue": 0.14,
+     "skin": 0.097
+    }
+   },
+   "competition": {
+    "km": 20,
+    "kmHosp": 0,
+    "painSpec": 6,
+    "painHosp": 0,
+    "painKw": 0,
+    "skinSpec": 1,
+    "skinPlastic": 2,
+    "skinKw": 3,
+    "generalTotal": 8,
+    "generalUnclassified": 5,
+    "hospUnclassified": 0,
+    "imputedCoordCount": 0,
+    "names": {
+     "pain_spec": [
+      "엄재동정형외과의원",
+      "연세오케이정형외과의원",
+      "오스정형외과의원",
+      "원주마디정형외과의원",
+      "제로마취통증의학과의원",
+      "효성신경외과의원"
+     ],
+     "pain_hosp": [],
+     "pain_kw": [],
+     "skin_spec": [
+      "닥터스킨피부과의원"
+     ],
+     "skin_plastic": [
+      "청담심스성형외과의원",
+      "최동익성형외과의원"
+     ],
+     "skin_kw": [
+      "밴스의원",
+      "블리비의원",
+      "타토아의원"
+     ],
+     "km_hosp": [],
+     "hosp_unclassified": []
+    },
+    "generalUnclassifiedNames": [
+     "365플러스의원",
+     "Dr. 구의원",
+     "김대균의원",
+     "꿈에의원",
+     "스마일연세의원"
+    ],
+    "skinEstFromUnclassified": 1.1,
+    "painEstFromUnclassified": 0.3,
+    "painTotal": 6.3,
+    "skinTotal": 7.1,
+    "list": [
+     {
+      "name": "365플러스의원",
+      "cat": "general",
+      "distM": 552,
+      "coordSrc": "original"
+     },
+     {
+      "name": "밴스의원",
+      "cat": "skin_kw",
+      "distM": 747,
+      "coordSrc": "original"
+     },
+     {
+      "name": "재생한의원",
+      "cat": "km",
+      "distM": 122,
+      "coordSrc": "original"
+     },
+     {
+      "name": "원주단구 오케이한의원",
+      "cat": "km",
+      "distM": 361,
+      "coordSrc": "original"
+     },
+     {
+      "name": "연세오케이정형외과의원",
+      "cat": "pain_spec",
+      "distM": 868,
+      "coordSrc": "original"
+     },
+     {
+      "name": "전찬일한의원",
+      "cat": "km",
+      "distM": 924,
+      "coordSrc": "original"
+     },
+     {
+      "name": "정성한의원",
+      "cat": "km",
+      "distM": 464,
+      "coordSrc": "original"
+     },
+     {
+      "name": "기운내한의원",
+      "cat": "km",
+      "distM": 616,
+      "coordSrc": "original"
+     },
+     {
+      "name": "블리비의원",
+      "cat": "skin_kw",
+      "distM": 917,
+      "coordSrc": "original"
+     },
+     {
+      "name": "제로마취통증의학과의원",
+      "cat": "pain_spec",
+      "distM": 833,
+      "coordSrc": "original"
+     },
+     {
+      "name": "오스정형외과의원",
+      "cat": "pain_spec",
+      "distM": 939,
+      "coordSrc": "original"
+     },
+     {
+      "name": "보리한의원",
+      "cat": "km",
+      "distM": 697,
+      "coordSrc": "original"
+     },
+     {
+      "name": "꿈에의원",
+      "cat": "general",
+      "distM": 361,
+      "coordSrc": "original"
+     },
+     {
+      "name": "타토아의원",
+      "cat": "skin_kw",
+      "distM": 806,
+      "coordSrc": "original"
+     },
+     {
+      "name": "우리가족한의원",
+      "cat": "km",
+      "distM": 361,
+      "coordSrc": "original"
+     },
+     {
+      "name": "제민당한의원",
+      "cat": "km",
+      "distM": 955,
+      "coordSrc": "original"
+     },
+     {
+      "name": "원주마디정형외과의원",
+      "cat": "pain_spec",
+      "distM": 683,
+      "coordSrc": "original"
+     },
+     {
+      "name": "Dr. 구의원",
+      "cat": "general",
+      "distM": 943,
+      "coordSrc": "original"
+     },
+     {
+      "name": "청담심스성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 982,
+      "coordSrc": "original"
+     },
+     {
+      "name": "원주함소아한의원",
+      "cat": "km",
+      "distM": 917,
+      "coordSrc": "original"
+     },
+     {
+      "name": "경희미려한의원",
+      "cat": "km",
+      "distM": 833,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동아한의원",
+      "cat": "km",
+      "distM": 963,
+      "coordSrc": "original"
+     },
+     {
+      "name": "당유위한의원",
+      "cat": "km",
+      "distM": 943,
+      "coordSrc": "original"
+     },
+     {
+      "name": "아침한의원",
+      "cat": "km",
+      "distM": 993,
+      "coordSrc": "original"
+     },
+     {
+      "name": "강남한의원",
+      "cat": "km",
+      "distM": 959,
+      "coordSrc": "original"
+     },
+     {
+      "name": "닥터스킨피부과의원",
+      "cat": "skin_spec",
+      "distM": 833,
+      "coordSrc": "original"
+     },
+     {
+      "name": "양상묵한의원",
+      "cat": "km",
+      "distM": 892,
+      "coordSrc": "original"
+     },
+     {
+      "name": "예인한의원",
+      "cat": "km",
+      "distM": 860,
+      "coordSrc": "original"
+     },
+     {
+      "name": "효성신경외과의원",
+      "cat": "pain_spec",
+      "distM": 798,
+      "coordSrc": "original"
+     },
+     {
+      "name": "엄재동정형외과의원",
+      "cat": "pain_spec",
+      "distM": 953,
+      "coordSrc": "original"
+     },
+     {
+      "name": "토지한의원",
+      "cat": "km",
+      "distM": 458,
+      "coordSrc": "original"
+     },
+     {
+      "name": "서상원한의원",
+      "cat": "km",
+      "distM": 806,
+      "coordSrc": "original"
+     },
+     {
+      "name": "스마일연세의원",
+      "cat": "general",
+      "distM": 683,
+      "coordSrc": "original"
+     },
+     {
+      "name": "최동익성형외과의원",
+      "cat": "skin_plastic",
+      "distM": 917,
+      "coordSrc": "original"
+     },
+     {
+      "name": "동강한의원",
+      "cat": "km",
+      "distM": 874,
+      "coordSrc": "original"
+     },
+     {
+      "name": "김대균의원",
+      "cat": "general",
+      "distM": 361,
+      "coordSrc": "original"
+     },
+     {
+      "name": "민제한의원",
+      "cat": "km",
+      "distM": 868,
+      "coordSrc": "original"
+     }
+    ]
+   },
+   "sfca": {
+    "A": 0.00048818832664551545,
     "supplyPoints": 124,
     "demandPopInD0": 193787,
     "gapIndex": 0.8317983932802755,
