@@ -20,6 +20,7 @@ import {
   useSpringNumber,
 } from "./components/AppleControls";
 import { GyeonggiMap, type RankedSite } from "./components/GyeonggiMap";
+import { ClinicFloorplan } from "./components/ClinicFloorplan";
 
 type TabKey = "sites" | "sim" | "flow" | "stress";
 
@@ -48,7 +49,7 @@ export default function App() {
   });
 
   const [design, setDesign] = useState<DesignParams>(DEFAULT_DESIGN);
-  const [flowCfg, setFlowCfg] = useState<FlowConfig>(DEFAULT_FLOW);
+  const [flowCfg] = useState<FlowConfig>(DEFAULT_FLOW);
   const [selectedCrisisId, setSelectedCrisisId] = useState<string>("c02");
   const [openGroup, setOpenGroup] = useState<"loc" | "ops" | "fin">("loc");
 
@@ -604,122 +605,14 @@ export default function App() {
         )}
 
         {/* ===================================================== */}
-        {/* 3. 내부 동선 7단계 뷰 */}
+        {/* 3. 실전 한의원 내부 동선 · 평면도 · 3중 자원 병목 뷰 */}
         {/* ===================================================== */}
         {tab === "flow" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            <section className="apple-card" style={{ padding: "22px 24px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, marginBottom: 18 }}>
-                <div>
-                  <h2 style={{ margin: 0, fontSize: "1.12rem", fontWeight: 700, letterSpacing: "-0.02em" }}>
-                    7단계 내부 동선 · Erlang-C 피크 대기
-                  </h2>
-                  <div style={{ fontSize: "0.82rem", color: "#6E6E73", marginTop: 2 }}>
-                    총 이동거리 {currentSim.flow.totalDistanceM}m · 혼잡계수 ×{currentSim.flow.congestion} · 좌석/상담 이탈 {(currentSim.flow.seatChurn * 100).toFixed(1)}%
-                  </div>
-                </div>
-                <span style={{ fontSize: "0.86rem", fontWeight: 600, color: "#FF3B30" }}>
-                  병목: {currentSim.flow.bottleneck} ({currentSim.flow.bottleneckWait}분)
-                </span>
-              </div>
-
-              {/* Clean 7-step vertical timeline */}
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                {[
-                  { name: "1. 입구", wait: null, meta: `→ 접수 ${flowCfg.lengths[0]}m` },
-                  { name: "2. 접수", wait: currentSim.flow.stages[0].waitMin, meta: `처리 ${currentSim.flow.stages[0].capPerHr}명/시`, key: "접수" },
-                  { name: "3. 대기실", wait: null, meta: `${flowCfg.waitingSeats}석 (피크 필요 ${currentSim.flow.neededSeats}석)` },
-                  { name: "4. 진료실", wait: currentSim.flow.stages[1].waitMin, meta: `처리 ${currentSim.flow.stages[1].capPerHr}명/시`, key: "진료실" },
-                  { name: "5. 침상", wait: currentSim.flow.stages[2].waitMin, meta: `처리 ${currentSim.flow.stages[2].capPerHr}명/시`, key: "침상" },
-                  { name: "6. 수납", wait: currentSim.flow.stages[3].waitMin, meta: `처리 ${currentSim.flow.stages[3].capPerHr}명/시`, key: "수납" },
-                  { name: "7. 출구", wait: null, meta: `총 ${currentSim.flow.totalDistanceM}m 완료` },
-                ].map((st) => {
-                  const isBn = st.key === currentSim.flow.bottleneck;
-                  const maxW = Math.max(2, ...currentSim.flow.stages.map((x) => x.waitMin));
-                  const barPct = st.wait !== null ? Math.max(4, Math.min(100, (st.wait / maxW) * 100)) : 0;
-                  return (
-                    <div key={st.name} style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.9rem" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: isBn ? 700 : 500 }}>
-                          <span
-                            style={{
-                              width: 8,
-                              height: 8,
-                              borderRadius: "50%",
-                              background: isBn ? "#FF3B30" : st.wait !== null ? "#0071E3" : "#C7C7CC",
-                            }}
-                          />
-                          <span>{st.name}</span>
-                        </div>
-                        <div className="apple-num" style={{ fontSize: "0.84rem", color: isBn ? "#FF3B30" : "#6E6E73", fontWeight: isBn ? 700 : 500 }}>
-                          {st.wait !== null ? `${st.wait}분 · ${st.meta}` : st.meta}
-                        </div>
-                      </div>
-                      {st.wait !== null && (
-                        <div style={{ height: 6, borderRadius: 999, background: "rgba(0,0,0,0.06)", overflow: "hidden", marginLeft: 16 }}>
-                          <div
-                            style={{
-                              width: `${barPct}%`,
-                              height: "100%",
-                              borderRadius: 999,
-                              background: isBn ? "#FF3B30" : "#0071E3",
-                              transition: "width 240ms cubic-bezier(0.22, 1, 0.36, 1)",
-                            }}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            <div className="ios-group">
-              <AppleSlider
-                label="동선 교차 지점 수"
-                sub="혼잡계수 = 1 + 0.03 × 교차수"
-                value={flowCfg.crossings}
-                min={0}
-                max={10}
-                step={1}
-                display={`${flowCfg.crossings}곳`}
-                onChange={(v) => setFlowCfg((p) => ({ ...p, crossings: v }))}
-              />
-              <AppleSlider
-                label="대기석 수"
-                value={flowCfg.waitingSeats}
-                min={2}
-                max={24}
-                step={1}
-                display={`${flowCfg.waitingSeats}석`}
-                onChange={(v) => setFlowCfg((p) => ({ ...p, waitingSeats: v }))}
-              />
-              <AppleSlider
-                label="침상 수"
-                value={design.beds}
-                min={3}
-                max={14}
-                step={1}
-                display={`${design.beds}베드`}
-                onChange={(v) => setDesign((p) => ({ ...p, beds: v }))}
-              />
-              <AppleSlider
-                label="진료실 수"
-                value={design.examRooms}
-                min={1}
-                max={3}
-                step={1}
-                display={`${design.examRooms}실`}
-                onChange={(v) => setDesign((p) => ({ ...p, examRooms: v }))}
-              />
-              <AppleToggle
-                label="상담실 분리"
-                sub="미분리 시 초진·비급여 이탈률 +3%p 가산"
-                checked={flowCfg.separateConsult}
-                onChange={(v) => setFlowCfg((p) => ({ ...p, separateConsult: v }))}
-              />
-            </div>
-          </div>
+          <ClinicFloorplan
+            defaultPeakPerHr={Math.max(6, Math.round(currentSim.expNewDay * 1.4))}
+            defaultBeds={design.beds}
+            defaultStaff={design.staff}
+          />
         )}
 
         {/* ===================================================== */}
